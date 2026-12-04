@@ -65,7 +65,9 @@
     .brand { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 700; font-size: 22px; }
     .brand .px-ico { width: 30px; }
     .nav ul { display: flex; gap: 4px; list-style: none; }
-    .nav ul a { font-family: var(--label); font-size: 12px; padding: 6px 10px; border: 2px solid transparent; }
+    .nav ul a { display: inline-flex; white-space: nowrap; align-items: center; gap: 7px; font-family: var(--label); font-size: 12px; padding: 6px 10px; border: 2px solid transparent; }
+    .nav ul a .px-ico { width: 14px; }
+    .nav ul a.active .pk { fill: var(--paper); }   /* keep the icon outline visible on the ink pill */
     .nav ul a:hover { border-color: var(--ink); }
     .nav ul a.active { background: var(--ink); color: var(--paper); }
     .menu-btn { display: none; font-family: var(--label); font-size: 12px; background: var(--white); border: 2px solid var(--ink); padding: 6px 10px; cursor: pointer; color: var(--ink); }
@@ -265,6 +267,46 @@
     .job-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
     .job-cols .label, .job .label.top { display: block; margin-bottom: 10px; }
 
+    /* Missions: one flagship ("boss") card across the top, the rest in a row below */
+    .missions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .mission { display: flex; flex-direction: column; }
+    .mission .win-body { display: flex; flex-direction: column; flex: 1; }
+    .mission .win-bar .lvl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mission .win-bar .lvl i { font-style: normal; background: var(--ink); color: var(--paper); padding: 1px 7px; flex: none; }
+    .mission .status { flex: none; font-size: 11px; padding: 1px 7px; border: 2px solid var(--ink); background: var(--white); }
+    .mission .status.clear { background: var(--ink); color: var(--paper); }
+    .mission.boss { grid-column: 1 / -1; }
+    .mission.boss .win-bar { background: var(--ink); color: var(--paper); }
+    .mission.boss .win-bar .lvl i { background: var(--paper); color: var(--ink); }
+    .mission.boss .status { background: var(--blue); color: var(--paper); border-color: var(--paper); }
+    .m-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+    .m-head .px-ico { width: 40px; }
+    .m-head .label { display: block; }
+    .mission h3 { font-family: var(--head); font-weight: 700; font-size: 21px; line-height: 1.2; }
+    .mission.boss h3 { font-size: 26px; }
+    /* smaller cards: same bold type, sized like the other bold labels on the page (17px) */
+    .mission:not(.boss) h3, .mission:not(.boss) .loot b { font-size: 17px; }
+    .mission:not(.boss) .m-head .px-ico { width: 32px; }
+    .mission p { font-size: 14px; }
+    .mission .label.top { display: block; margin: 16px 0 8px; }
+    .mission ul.px-list { font-size: 14px; }
+    .mission .tags { margin-top: auto; padding-top: 18px; }
+    .mission .tag { font-size: 12px; }
+    .loot { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+    .loot div { border: 2px solid var(--ink); background: var(--blue-xl); padding: 7px 12px; }
+    .loot b { display: block; font-family: var(--head); font-size: 22px; line-height: 1.15; color: var(--blue); white-space: nowrap; }
+    .loot small { display: block; font-family: var(--label); font-size: 11px; }
+    .m-cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; align-items: start; }
+    .m-cols > div:first-child { display: flex; flex-direction: column; }
+    .flow { border: 2px dashed var(--ink); background: var(--blue-xl); padding: 16px 18px 18px; }
+    .flow > .label { display: block; margin-bottom: 12px; }
+    .flow .node { background: var(--white); border: 2px solid var(--ink); padding: 8px 12px; box-shadow: 3px 3px 0 var(--blue-l); }
+    .flow .node.end { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--blue); }
+    .flow .node b { display: block; font-family: var(--head); font-size: 14px; line-height: 1.3; }
+    .flow .node small { display: block; font-size: 12px; opacity: .8; }
+    .flow .edge { font-family: var(--label); font-size: 11px; color: var(--blue); padding: 7px 0 7px 12px; }
+    .ms-note { margin-top: 28px; }
+
     /* Highlights */
     .hl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
     .hl .px-ico { display: block; width: 52px; margin-bottom: 16px; }
@@ -297,15 +339,36 @@
     .blocks i { width: 14px; height: 14px; border: 2px solid var(--ink); background: var(--white); }
     .blocks i.on { background: var(--blue); }
 
-    /* Contact */
-    .contact .win-body { text-align: center; padding: 48px 24px; background: var(--blue-xl); }
-    .contact h2 { font-family: var(--head); font-weight: 700; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.1; }
-    .contact p { margin: 12px auto 28px; max-width: 520px; }
-    .contact .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .contact .bye { margin-top: 30px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--label); font-size: 12px; }
-    .contact .bye .px-ico { width: 20px; animation: twinkle 1s steps(2) infinite; }
+    /* Contact + footer share one backdrop: the pixel Great Wave (after Hokusai), shown whole at a moderate size */
+    .sea { --wave-w: min(960px, 100vw); margin-top: clamp(40px, 6vw, 72px); position: relative; isolation: isolate; display: grid; align-content: space-between; min-height: calc(var(--wave-w) * 158 / 240); }
+    .sea::before { content: ""; position: absolute; left: 50%; bottom: 0; z-index: -1; width: var(--wave-w); aspect-ratio: 240 / 158; transform: translateX(-50%);
+      background: url("assets/wave-pixel.png") center / 100% 100% no-repeat; image-rendering: pixelated;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 14%); -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 14%); mask-composite: intersect; }
+    .sea .sec { padding-top: clamp(28px, 4vw, 44px); }
+    .sea .wrap { width: min(var(--wave-w), 92vw); }
 
-    footer { display: grid; justify-items: center; gap: 16px; text-align: center; font-family: var(--label); font-size: 11px; padding: 40px 4vw 44px; }
+    /* Contact */
+    .contact { text-align: center; }
+    .contact h2 { font-family: var(--head); font-weight: 700; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.1; }
+    .contact p { margin: 12px auto 24px; max-width: 520px; }
+    .contact .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .contact .bye { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--label); font-size: 12px; }
+    .contact .bye .px-ico { width: 20px; animation: twinkle 1s steps(2) infinite; }
+    /* paper "pixel outline" keeps the text readable wherever it lands on the wave */
+    .contact h2, .contact p, .contact .bye { text-shadow: 2px 0 var(--paper), -2px 0 var(--paper), 0 2px var(--paper), 0 -2px var(--paper), 2px 2px var(--paper), -2px -2px var(--paper), 2px -2px var(--paper), -2px 2px var(--paper); }
+    @media (min-width: 900px) {                   /* text rides in the open sky on the right, the wave breaks on the left */
+      .contact { width: 46%; margin: 0 1% 0 auto; }
+      .contact h2 { font-size: clamp(26px, 3vw, 36px); }
+      .contact p { max-width: 340px; margin-bottom: 18px; }
+      .contact .cta { gap: 10px; }
+      .contact .bye { margin-top: 16px; }
+    }
+    @media (max-width: 899px) { .contact .bye { padding: 6px 12px; background: var(--paper); } }   /* lands on the dark crest here */
+
+    footer { display: grid; justify-items: center; gap: 14px; text-align: center; font-family: var(--label); font-size: 11px; padding: 24px 4vw 28px; }
+    footer p { max-width: 100%; padding: 7px 12px; background: var(--white); border: var(--px) solid var(--ink); box-shadow: 4px 4px 0 var(--blue-l); }
+    @media (max-width: 640px) { footer { padding-bottom: calc(100vw * 158 / 240 - 20px); } }   /* phones: LANG and © sit above the painting so it stays visible */
 
     /* EN / JA switch: a two-key pixel toggle, the active key is pressed in (ink) */
     .lang-switch { display: inline-flex; align-items: stretch; border: var(--px) solid var(--ink); background: var(--white); box-shadow: 4px 4px 0 var(--blue-l); }
@@ -378,18 +441,19 @@
 
     /* ============ RESPONSIVE ============ */
     @media (max-width: 980px) {
-      .hero .wrap { grid-template-columns: 1fr; }
-      .crt-wrap { margin-top: 30px; width: min(320px, 74vw); }
-      .about, .comp-grid, .cred-grid { grid-template-columns: 1fr; }
-      .hl-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 760px) {
+      /* icons + labels no longer fit on one line: fold the menu behind the MENU button */
       .nav ul {
         display: none; position: absolute; top: 62px; left: 0; right: 0; flex-direction: column;
         background: var(--white); border-bottom: var(--px) solid var(--ink); padding: 8px 4vw 14px;
       }
       .nav ul.open { display: flex; }
       .menu-btn { display: block; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .crt-wrap { margin-top: 30px; width: min(320px, 74vw); }
+      .about, .comp-grid, .cred-grid, .missions, .m-cols { grid-template-columns: 1fr; }
+      .hl-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
       .job-cols, .hl-grid { grid-template-columns: 1fr; }
       .inv-row { grid-template-columns: 1fr; gap: 8px; }
       .sec-head h2 { white-space: normal; }
@@ -414,7 +478,7 @@
       #boot { display: none !important; }
     }
     @media print {
-      #boot, #sakura, .to-top, .nav, .scroll-hint, .marquee, .cta, footer { display: none !important; }
+      #boot, #sakura, .to-top, .nav, .scroll-hint, .marquee, .cta, footer, .sea::before { display: none !important; }
       .js .r { opacity: 1 !important; animation: none !important; }
       body { background: #fff; }
       .sec { padding-top: 28px; }
@@ -440,12 +504,13 @@
     <div class="wrap">
       <a href="#top" class="brand"><span class="px-ico" data-px="computer"></span>DNT</a>
       <ul>
-        <li><a href="#about" data-i18n="nav.about">About</a></li>
-        <li><a href="#experience" data-i18n="nav.quests">Quests</a></li>
-        <li><a href="#highlights" data-i18n="nav.wins">Wins</a></li>
-        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
-        <li><a href="#credentials" data-i18n="nav.creds">Creds</a></li>
-        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li><a href="#about"><span class="px-ico" data-px="user"></span><span data-i18n="nav.about">About</span></a></li>
+        <li><a href="#experience"><span class="px-ico" data-px="brief"></span><span data-i18n="nav.quests">Quests</span></a></li>
+        <li><a href="#missions"><span class="px-ico" data-px="flag"></span><span data-i18n="nav.missions">Missions</span></a></li>
+        <li><a href="#highlights"><span class="px-ico" data-px="trophy"></span><span data-i18n="nav.wins">Wins</span></a></li>
+        <li><a href="#skills"><span class="px-ico" data-px="bolt"></span><span data-i18n="nav.skills">Skills</span></a></li>
+        <li><a href="#credentials"><span class="px-ico" data-px="badge"></span><span data-i18n="nav.creds">Creds</span></a></li>
+        <li><a href="#contact"><span class="px-ico" data-px="mail"></span><span data-i18n="nav.contact">Contact</span></a></li>
       </ul>
       <button class="menu-btn" aria-label="Open menu" data-i18n="nav.menu">MENU</button>
     </div>
@@ -598,7 +663,7 @@
             <div class="win-body">
               <h3 data-i18n="exp.j4">Business Design / Solution Designer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o4">Care Connect Japan · Japan</span></div>
-              <span class="label top">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
               <ul class="px-list" data-i18n="exp.l4">
                 <li>Bridged Japanese stakeholders and engineering teams</li>
                 <li>Improved requirement quality</li>
@@ -613,7 +678,7 @@
             <div class="win-body">
               <h3 data-i18n="exp.j3">Senior Full Stack Developer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o3">Care Connect Vietnam · Ho Chi Minh City</span></div>
-              <span class="label top">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
               <ul class="px-list" data-i18n="exp.l3">
                 <li>Led critical business feature development</li>
                 <li>Participated in WinForms to Web migration</li>
@@ -628,7 +693,7 @@
             <div class="win-body">
               <h3 data-i18n="exp.j2">Full Stack Developer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o2">FPT Information System · Ho Chi Minh City</span></div>
-              <span class="label top">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
               <ul class="px-list" data-i18n="exp.l2">
                 <li>Developed enterprise payment modules</li>
                 <li>Supported production deployments</li>
@@ -642,7 +707,7 @@
             <div class="win-body">
               <h3 data-i18n="exp.j1">Frontend Developer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o1">Freelancer · Macau Customer</span></div>
-              <span class="label top">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
               <ul class="px-list" data-i18n="exp.l1">
                 <li>Delivered websites and landing pages</li>
                 <li>Built API integrations</li>
@@ -655,10 +720,119 @@
       </div>
     </section>
 
-    <!-- ============ 03 HIGHLIGHTS ============ -->
+    <!-- ============ 03 MISSIONS ============ -->
+    <section class="sec" id="missions">
+      <div class="wrap">
+        <div class="sec-head r"><span class="sec-no">03</span><h2 data-type data-i18n="ms.title">MISSIONS COMPLETE</h2><span class="sec-line"></span><span class="px-ico" data-px="flag"></span></div>
+        <div class="missions">
+
+          <article class="win mission boss r">
+            <div class="win-bar"><span class="lvl"><i>M-01</i><span data-i18n="ms.k1">FLAGSHIP · HEALTHCARE</span></span><span class="status" data-i18n="ms.wip">&#9654; IN PROGRESS</span></div>
+            <div class="win-body">
+              <div class="m-cols">
+                <div>
+                  <div class="m-head"><span class="px-ico" data-px="pulse"></span><h3 data-i18n="ms.h1">Real-time care platform for nursing homes</h3></div>
+                  <div class="loot">
+                    <div data-i18n="ms.l1a"><b>-87%</b><small>monthly cloud cost · $800 → $100</small></div>
+                    <div data-i18n="ms.l1b"><b>150k → 500k+</b><small>devices today → planned capacity</small></div>
+                  </div>
+                  <span class="label top" data-i18n="ms.boss">&gt; BOSS</span>
+                  <p data-i18n="ms.b1">Care staff in Japanese nursing homes needed residents' health information and daily schedules to show up on every device as soon as they change. The old setup was costly to run and could not keep up as more facilities joined.</p>
+                  <span class="label top" data-i18n="ms.strat">&gt; STRATEGY</span>
+                  <ul class="px-list" data-i18n="ms.s1">
+                    <li>Worked with the Japanese client to turn "real-time" into clear, measurable goals: how fast updates must arrive, how many facilities to support, and the budget limit.</li>
+                    <li>Had the team compare three technical options, then chose the one with the best balance of delivery time and running cost.</li>
+                    <li>Agreed a design where only facilities that are in use receive updates, so idle facilities cost nothing.</li>
+                    <li>Planned the rollout in stages and held design reviews so the platform can grow to 500k+ devices without being rebuilt.</li>
+                    <li>Still in active development: new features are planned with the client and released every month.</li>
+                  </ul>
+                  <div class="tags">
+                    <span class="tag hot">Requirement Analysis</span><span class="tag">Stakeholder Management</span>
+                    <span class="tag hot">Cost Optimization</span><span class="tag">Scalability Planning</span><span class="tag">Release Planning</span>
+                  </div>
+                </div>
+                <div class="flow" aria-label="How the platform keeps every device up to date">
+                  <span class="label">how-it-works.map</span>
+                  <div class="node"><b data-i18n="ms.f1h">Care records</b><small data-i18n="ms.f1">residents' health data &amp; schedules</small></div>
+                  <div class="edge" data-i18n="ms.e1">&#9660; synced to the cloud, only for facilities in use</div>
+                  <div class="node"><b data-i18n="ms.f2h">Cloud data store</b><small data-i18n="ms.f2">always holds the latest copy</small></div>
+                  <div class="edge" data-i18n="ms.e2">&#9660; a short "new data" signal to each facility</div>
+                  <div class="node"><b data-i18n="ms.f3h">Live connection</b><small data-i18n="ms.f3">knows which facilities are online</small></div>
+                  <div class="edge" data-i18n="ms.e3">&#9660; devices pull the latest data</div>
+                  <div class="node end"><b data-i18n="ms.f4h">Staff devices · 150k</b><small data-i18n="ms.f4">planned for 500k+</small></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="win mission r">
+            <div class="win-bar"><span class="lvl"><i>M-02</i><span data-i18n="ms.k2">OPERATIONS · DATA</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-body">
+              <div class="m-head"><span class="px-ico" data-px="db"></span><h3 data-i18n="ms.h2">Moving data processing to the cloud</h3></div>
+              <div class="loot">
+                <div data-i18n="ms.l2a"><b>1h → 5min</b><small>processing time</small></div>
+                <div data-i18n="ms.l2b"><b>MILLIONS</b><small>records per run</small></div>
+              </div>
+              <span class="label top" data-i18n="ms.boss">&gt; BOSS</span>
+              <p data-i18n="ms.b2">Office and billing data was processed on local machines. Each run took an hour, and the volume kept growing from tens of thousands to millions of records.</p>
+              <span class="label top" data-i18n="ms.strat">&gt; STRATEGY</span>
+              <ul class="px-list" data-i18n="ms.s2">
+                <li>Defined the scope for moving the processing to the cloud.</li>
+                <li>Agreed speed targets with the client and planned the switch so monthly billing was never interrupted.</li>
+                <li>Results now appear on dashboards the client can check at any time.</li>
+              </ul>
+              <div class="tags"><span class="tag hot">Scope Planning</span><span class="tag">Cloud Migration</span><span class="tag">Risk Management</span></div>
+            </div>
+          </article>
+
+          <article class="win mission r">
+            <div class="win-bar"><span class="lvl"><i>M-03</i><span data-i18n="ms.k3">EDUCATION</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-body">
+              <div class="m-head"><span class="px-ico" data-px="cap"></span><h3 data-i18n="ms.h3">Online classes with Google Workspace</h3></div>
+              <div class="loot">
+                <div data-i18n="ms.l3a"><b>300+</b><small>users</small></div>
+              </div>
+              <span class="label top" data-i18n="ms.boss">&gt; BOSS</span>
+              <p data-i18n="ms.b3">A college still took attendance by calling out names and handled class recordings by hand.</p>
+              <span class="label top" data-i18n="ms.strat">&gt; STRATEGY</span>
+              <ul class="px-list" data-i18n="ms.s3">
+                <li>Proposed connecting the college's platform to Google Workspace and Google Meet, and led it from requirements to delivery.</li>
+                <li>Attendance is now taken semi-automatically instead of by roll-call.</li>
+                <li>Class recordings are saved and stored automatically.</li>
+              </ul>
+              <div class="tags"><span class="tag hot">Solution Proposal</span><span class="tag">Requirement Analysis</span><span class="tag">Process Automation</span></div>
+            </div>
+          </article>
+
+          <article class="win mission r">
+            <div class="win-bar"><span class="lvl"><i>M-04</i><span data-i18n="ms.k4">NEW PRODUCT</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-body">
+              <div class="m-head"><span class="px-ico" data-px="brief"></span><h3 data-i18n="ms.h4">Workspace booking platform</h3></div>
+              <div class="loot">
+                <div data-i18n="ms.l4a"><b>7</b><small>team members</small></div>
+                <div data-i18n="ms.l4b"><b>DAY 1</b><small>AI-assisted workflow</small></div>
+              </div>
+              <span class="label top" data-i18n="ms.boss">&gt; BOSS</span>
+              <p data-i18n="ms.b4">A new booking product for shared workspaces, starting from zero: no team, no infrastructure and no process yet.</p>
+              <span class="label top" data-i18n="ms.strat">&gt; STRATEGY</span>
+              <ul class="px-list" data-i18n="ms.s4">
+                <li>Built a team of 4 developers, 2 testers and 1 designer under a dev lead.</li>
+                <li>Owned the roadmap, estimates and specification reviews with the client through to launch.</li>
+                <li>Set up the infrastructure and an AI-assisted way of working from day one, so the team could move fast with fewer manual steps.</li>
+              </ul>
+              <div class="tags"><span class="tag hot">Team Building</span><span class="tag">Roadmap Planning</span><span class="tag">Agile Project Delivery</span></div>
+            </div>
+          </article>
+
+        </div>
+        <div class="note ms-note r" data-i18n="ms.note"><span class="label">SAVE FILE NOTE</span>Client work for Japanese customers, so no screenshots. Delivered 3 enterprise and 2 internal systems serving 400 corporate customers and 7,000+ users. Client names and internal tool names stay private.</div>
+      </div>
+    </section>
+
+    <!-- ============ 04 HIGHLIGHTS ============ -->
     <section class="sec" id="highlights">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">03</span><h2 data-type data-i18n="hl.title">KEY ACHIEVEMENTS</h2><span class="sec-line"></span><span class="px-ico" data-px="trophy"></span></div>
+        <div class="sec-head r"><span class="sec-no">04</span><h2 data-type data-i18n="hl.title">KEY ACHIEVEMENTS</h2><span class="sec-line"></span><span class="px-ico" data-px="trophy"></span></div>
         <div class="hl-grid">
           <div class="win hl r">
             <div class="win-bar"><span>cloud.sys</span><span class="ctrl"><span>x</span></span></div>
@@ -696,10 +870,10 @@
       </div>
     </section>
 
-    <!-- ============ 04 SKILLS ============ -->
+    <!-- ============ 05 SKILLS ============ -->
     <section class="sec" id="skills">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">04</span><h2 data-type data-i18n="sk.title">SKILL TREE</h2><span class="sec-line"></span><span class="px-ico" data-px="bolt"></span></div>
+        <div class="sec-head r"><span class="sec-no">05</span><h2 data-type data-i18n="sk.title">SKILL TREE</h2><span class="sec-line"></span><span class="px-ico" data-px="bolt"></span></div>
         <div class="comp-grid">
           <div class="win r">
             <div class="win-bar"><span>leadership.exe</span><span class="ctrl"><span>_</span><span>x</span></span></div>
@@ -743,10 +917,10 @@
       </div>
     </section>
 
-    <!-- ============ 05 CREDENTIALS ============ -->
+    <!-- ============ 06 CREDENTIALS ============ -->
     <section class="sec" id="credentials">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">05</span><h2 data-type data-i18n="cr.title">BADGES &amp; ITEMS</h2><span class="sec-line"></span><span class="px-ico" data-px="badge"></span></div>
+        <div class="sec-head r"><span class="sec-no">06</span><h2 data-type data-i18n="cr.title">BADGES &amp; ITEMS</h2><span class="sec-line"></span><span class="px-ico" data-px="badge"></span></div>
         <div class="cred-grid">
           <div class="win r">
             <div class="win-bar"><span>certifications</span><span class="ctrl"><span>x</span></span></div>
@@ -773,32 +947,33 @@
       </div>
     </section>
 
-    <!-- ============ 06 CONTACT ============ -->
+  </main>
+
+  <div class="sea">
+    <!-- ============ 07 CONTACT ============ -->
     <section class="sec" id="contact">
       <div class="wrap">
-        <div class="win contact r">
-          <div class="win-bar dark"><span>contact.exe</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
-          <div class="win-body">
+        <div class="contact r">
             <h2 data-i18n="ct.title">LET'S BUILD SOMETHING<br>TOGETHER</h2>
             <p data-i18n="ct.p">Have a project or a role in mind? Send me a message.</p>
             <div class="cta">
               <a class="btn" href="mailto:duongnhattinh95@gmail.com"><span class="px-ico" data-px="mail"></span>duongnhattinh95@gmail.com</a>
               <a class="btn alt" href="tel:+84919837096"><span class="px-ico" data-px="phone"></span>0919 837 096</a>            </div>
             <div class="bye"><span class="px-ico" data-px="heart"></span><span data-i18n="ct.bye">THANKS FOR VISITING!</span><span class="px-ico" data-px="heart"></span></div>
-          </div>
         </div>
       </div>
     </section>
-  </main>
 
   <footer>
     <div class="lang-switch" role="group" aria-label="Language">
       <span class="ls-label">LANG</span>
       <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-lang="vi" lang="vi" aria-pressed="false">VI</button>
     </div>
     <p>© <span class="yr"></span> DUONG NHAT TINH · <span data-i18n="ft.made">MADE WITH PIXELS IN HO CHI MINH CITY</span></p>
   </footer>
+  </div>
 
   <!-- back to top: a pixel block that pops a coin when bumped -->
   <div class="to-top">
@@ -806,12 +981,12 @@
   </div>
 
   <script>
-  /* ============ EN / JA: English is the markup; Japanese lives here. Runs before the page script so the
+  /* ============ EN / JA / VI: English is the markup; Japanese and Vietnamese live here. Runs before the page script so the
      typewriter titles and the marquee pick up the chosen language on load. ============ */
   (() => {
     const JA = {
       'nav.about': 'プロフィール', 'nav.quests': '経歴', 'nav.wins': '実績', 'nav.skills': 'スキル',
-      'nav.creds': '資格', 'nav.contact': '連絡先', 'nav.menu': 'メニュー',
+      'nav.creds': '資格', 'nav.contact': '連絡先', 'nav.menu': 'メニュー', 'nav.missions': 'ミッション',
       'boot.skip': 'クリックでスキップ',
       'hero.lead': 'ソフトウェア開発歴5年以上。4年以上にわたり部門横断チームを率い、日本のお客様向けにエンタープライズ品質のソリューションを提供しています。',
       'hero.loc': 'ベトナム・ホーチミン市',
@@ -848,6 +1023,39 @@
       'exp.l2': '<li>企業向け決済モジュールの開発</li><li>本番リリースの支援</li><li>本番障害の削減</li>',
       'exp.j1': 'フロントエンド開発者', 'exp.o1': 'フリーランス · マカオのクライアント',
       'exp.l1': '<li>Webサイト・ランディングページの制作</li><li>API連携の構築</li><li>業務自動化ツールの開発</li>',
+      'ms.title': 'ミッションコンプリート',
+      'ms.clear': '&#9733; クリア', 'ms.wip': '&#9654; 進行中',
+      'ms.boss': '&gt; ボス', 'ms.strat': '&gt; 作戦',
+      'ms.k1': 'フラッグシップ · ヘルスケア',
+      'ms.h1': '介護施設向けリアルタイムケアプラットフォーム',
+      'ms.l1a': '<b>-87%</b><small>月額クラウド費用 · $800 → $100</small>',
+      'ms.l1b': '<b>150k → 500k+</b><small>現在の端末数 → 想定する規模</small>',
+      'ms.b1': '日本の介護施設のスタッフは、入居者の健康情報や日々の予定が更新され次第、すべての端末に表示される必要がありました。しかし従来の仕組みは運用コストが高く、施設が増えるにつれて対応しきれなくなっていました。',
+      'ms.s1': '<li>日本のお客様と一緒に「リアルタイム」の意味を、更新が届くまでの時間・対応する施設数・予算の上限という測れる目標に整理</li><li>チームで3つの技術案を比較し、開発期間と運用コストのバランスが最も良い案を選定</li><li>利用中の施設にだけ更新を届ける設計で合意し、使われていない施設のコストをゼロに</li><li>段階的なリリースを計画し、設計レビューを重ねて50万台以上まで作り直さずに拡張できる体制を確保</li><li>現在も開発中で、毎月お客様と新機能を計画してリリース</li>',
+      'ms.f1h': '介護記録', 'ms.f1': '入居者の健康データと予定',
+      'ms.e1': '&#9660; 利用中の施設の分だけクラウドへ同期',
+      'ms.f2h': 'クラウドのデータ保管', 'ms.f2': '常に最新の状態を保持',
+      'ms.e2': '&#9660; 各施設へ「新しいデータあり」の短い合図',
+      'ms.f3h': 'リアルタイム接続', 'ms.f3': 'オンラインの施設を把握',
+      'ms.e3': '&#9660; 端末が最新データを取得',
+      'ms.f4h': 'スタッフの端末 · 15万台', 'ms.f4': '50万台以上を想定',
+      'ms.k2': '業務 · データ',
+      'ms.h2': 'データ処理のクラウド移行',
+      'ms.l2a': '<b>1h → 5min</b><small>処理時間</small>', 'ms.l2b': '<b>数百万件</b><small>1回あたりの処理件数</small>',
+      'ms.b2': '拠点・請求データをローカルのパソコンで処理しており、1回の処理に1時間かかっていました。データ量も数万件から数百万件へと増え続けていました。',
+      'ms.s2': '<li>処理をクラウドへ移すための範囲を定義</li><li>お客様と処理速度の目標を合意し、月次請求を一度も止めない切り替えを計画</li><li>処理結果はお客様がいつでも確認できるダッシュボードに表示</li>',
+      'ms.k3': '教育',
+      'ms.h3': 'Google Workspaceによるオンライン授業',
+      'ms.l3a': '<b>300+</b><small>ユーザー</small>',
+      'ms.b3': 'ある専門学校では、出欠確認は点呼で行い、授業の録画も手作業で管理していました。',
+      'ms.s3': '<li>学校のシステムとGoogle Workspace・Google Meetの連携を提案し、要件定義からリリースまでを推進</li><li>点呼に代わり、出欠を半自動で記録</li><li>授業の録画を自動で保存・保管</li>',
+      'ms.k4': '新規プロダクト',
+      'ms.h4': 'ワークスペース予約プラットフォーム',
+      'ms.l4a': '<b>7</b><small>チームメンバー</small>', 'ms.l4b': '<b>DAY 1</b><small>AIを活用した働き方</small>',
+      'ms.b4': 'シェアワークスペース向けの新しい予約プロダクト。チームもインフラもプロセスもまだない、ゼロからのスタートでした。',
+      'ms.s4': '<li>開発リードのもと、開発者4名・テスター2名・デザイナー1名のチームを編成</li><li>ロードマップ、見積もり、仕様レビューをお客様とリリースまで担当</li><li>初日からインフラとAIを活用した働き方を整え、手作業を減らしてチームが素早く進める体制に</li>',
+      'ms.note': '<span class="label">セーブデータのメモ</span>日本のお客様向けの案件のため、画面は公開していません。法人顧客400社・ユーザー7,000名以上に向けて、エンタープライズシステム3件・社内システム2件をリリースしました。お客様名や社内ツール名は非公開です。',
+      'exp.ach': '&gt; 実績',
       'hl.title': '主な実績',
       'hl.h1': 'ソリューションアーキテクチャ', 'hl.p1': 'AWSでのクラウドネイティブなアーキテクチャ設計、技術スタック選定の主導、スケーラブルなエンタープライズシステムの設計。',
       'hl.h2': 'データベースアーキテクチャ', 'hl.p2': 'ヘルスケア領域のデータモデル設計、数百万件規模のデータベース最適化。クエリ性能チューニングと実行時間の短縮を得意とする。',
@@ -868,8 +1076,97 @@
       'ft.made': 'ホーチミン市にてピクセルで制作',
       'top.aria': 'ページの先頭へ'
     };
+    const VI = {
+      'nav.about': 'Giới thiệu', 'nav.quests': 'Hành trình', 'nav.missions': 'Dự án', 'nav.wins': 'Thành tích',
+      'nav.skills': 'Kỹ năng', 'nav.creds': 'Chứng chỉ', 'nav.contact': 'Liên hệ', 'nav.menu': 'MENU',
+      'boot.skip': 'BẤM ĐỂ BỎ QUA',
+      'hero.lead': 'Hơn 5 năm phát triển phần mềm và hơn 4 năm dẫn dắt các đội ngũ đa chức năng, mang đến giải pháp chuẩn doanh nghiệp cho khách hàng Nhật Bản.',
+      'hero.loc': 'TP. Hồ Chí Minh, Việt Nam',
+      'hero.contact': 'LIÊN HỆ', 'hero.quests': 'XEM HÀNH TRÌNH',
+      'hero.hint': '[ RÊ CHUỘT ĐỂ XEM ẢNH THẬT ]', 'hero.scroll': '&#9660; CUỘN ĐỂ BẮT ĐẦU &#9660;',
+      'marquee.now': 'ĐANG CHƠI',
+      'marquee.run': 'TRƯỞNG NHÓM @ CARE CONNECT VIETNAM &nbsp;&#10022;&nbsp; ĐỘI 15 NGƯỜI (11 DEV + 4 QA) &nbsp;&#10022;&nbsp; CHI PHÍ AWS -87% &nbsp;&#10022;&nbsp; XỬ LÝ DỮ LIỆU 1 GIỜ &rarr; 5 PHÚT &nbsp;&#10022;&nbsp; 400 KHÁCH HÀNG DOANH NGHIỆP &nbsp;&#10022;&nbsp; AWS CERTIFIED SOLUTIONS ARCHITECT &nbsp;&#10022;&nbsp; TIẾNG NHẬT N3 &nbsp;&#10022;&nbsp;&nbsp;',
+      'about.title': 'VỀ TÔI',
+      'about.p1': 'Trưởng nhóm với <strong>hơn 5 năm kinh nghiệm</strong> phát triển phần mềm và <strong>hơn 4 năm dẫn dắt các đội phát triển đa chức năng</strong>, mang đến giải pháp chuẩn doanh nghiệp cho khách hàng Nhật Bản.',
+      'about.p2': 'Hiện đang dẫn dắt đội ngũ <strong>15 người (11 lập trình viên và 4 QA/Tester)</strong>.',
+      'about.resp': '&gt; PHỤ TRÁCH',
+      'about.note': '<span class="label">THẾ MẠNH</span>Thiết kế hệ thống dễ mở rộng · Tối ưu hiệu năng · Tối ưu chi phí cloud · Triển khai phần mềm doanh nghiệp',
+      'about.class': 'LỚP: TRƯỞNG NHÓM',
+      'stat.exp': 'KINH NGHIỆM<small>phát triển phần mềm</small>', 'stat.expv': '5+ NĂM',
+      'stat.party': 'QUY MÔ ĐỘI<small>11 Dev + 4 QA</small>',
+      'stat.aws': 'CHI PHÍ AWS<small>$800 → $100 / tháng</small>',
+      'stat.pipe': 'TỐC ĐỘ XỬ LÝ<small>1 giờ → 5 phút</small>',
+      'stat.users': 'NGƯỜI DÙNG<small>400 khách hàng doanh nghiệp</small>',
+      'exp.title': 'NHẬT KÝ HÀNH TRÌNH',
+      'exp.d5': 'T1/2024 → NAY', 'exp.d4': 'T3/2023 → T1/2024', 'exp.d3': 'T3/2020 → T3/2023',
+      'exp.d2': 'T8/2019 → T3/2020', 'exp.d1': 'T6/2017 → T7/2019',
+      'exp.j5': 'Trưởng nhóm', 'exp.o5': 'Care Connect Vietnam · TP. Hồ Chí Minh',
+      'exp.resp': '&gt; TRÁCH NHIỆM', 'exp.key': '&gt; THÀNH TÍCH CHÍNH', 'exp.ach': '&gt; THÀNH TÍCH',
+      'exp.l5': '<li>Dẫn dắt đội 15 kỹ sư (11 Dev + 4 QA)</li><li>Chịu trách nhiệm kiến trúc kỹ thuật và chiến lược phát triển</li><li>Thiết kế hạ tầng và kiến trúc triển khai</li><li>Review kiến trúc và review code</li><li>Làm việc trực tiếp với các bên liên quan phía Nhật</li><li>Kèm cặp, đào tạo đội ngũ kỹ sư</li>',
+      'exp.w1': 'Rút thời gian xử lý từ <b>1 giờ xuống 5 phút</b> nhờ chuyển việc xử lý dữ liệu từ máy cục bộ lên data pipeline trên cloud',
+      'exp.w2': 'Thiết kế hệ thống cho <b>400 khách hàng doanh nghiệp và hơn 7.000 người dùng</b>',
+      'exp.w3': 'Tối ưu hiệu năng hệ thống và giảm <b>hơn 87% chi phí hạ tầng AWS hằng tháng ($800 → $100/tháng)</b>',
+      'exp.w4': 'Bàn giao <b>3 hệ thống doanh nghiệp và 2 hệ thống nội bộ</b>',
+      'exp.j4': 'Thiết kế nghiệp vụ / Thiết kế giải pháp', 'exp.o4': 'Care Connect Japan · Nhật Bản',
+      'exp.l4': '<li>Làm cầu nối giữa các bên liên quan phía Nhật và đội phát triển</li><li>Nâng cao chất lượng yêu cầu</li><li>Tăng hiệu quả giao tiếp</li><li>Giảm việc phải làm lại trong phát triển</li>',
+      'exp.j3': 'Lập trình viên Full Stack cấp cao', 'exp.o3': 'Care Connect Vietnam · TP. Hồ Chí Minh',
+      'exp.l3': '<li>Dẫn dắt phát triển các tính năng nghiệp vụ quan trọng</li><li>Tham gia chuyển đổi từ WinForms sang Web</li><li>Cải thiện hiệu năng cơ sở dữ liệu</li><li>Hiện đại hóa hệ thống cũ</li>',
+      'exp.j2': 'Lập trình viên Full Stack', 'exp.o2': 'FPT Information System · TP. Hồ Chí Minh',
+      'exp.l2': '<li>Phát triển module thanh toán cho doanh nghiệp</li><li>Hỗ trợ triển khai lên môi trường production</li><li>Giảm sự cố production</li>',
+      'exp.j1': 'Lập trình viên Frontend', 'exp.o1': 'Freelancer · Khách hàng Macau',
+      'exp.l1': '<li>Làm website và landing page</li><li>Xây dựng tích hợp API</li><li>Phát triển giải pháp tự động hóa</li>',
+      'ms.title': 'NHIỆM VỤ HOÀN THÀNH',
+      'ms.clear': '&#9733; HOÀN THÀNH', 'ms.wip': '&#9654; ĐANG TRIỂN KHAI',
+      'ms.boss': '&gt; THỬ THÁCH', 'ms.strat': '&gt; CHIẾN LƯỢC',
+      'ms.k1': 'DỰ ÁN CHỦ LỰC · Y TẾ',
+      'ms.h1': 'Nền tảng chăm sóc thời gian thực cho viện dưỡng lão',
+      'ms.l1a': '<b>-87%</b><small>chi phí cloud hằng tháng · $800 → $100</small>',
+      'ms.l1b': '<b>150k → 500k+</b><small>thiết bị hiện tại → quy mô dự kiến</small>',
+      'ms.b1': 'Nhân viên tại các viện dưỡng lão ở Nhật cần thông tin sức khỏe và lịch sinh hoạt của người cao tuổi hiện lên mọi thiết bị ngay khi có thay đổi. Hệ thống cũ tốn kém khi vận hành và không theo kịp khi số cơ sở tăng lên.',
+      'ms.s1': '<li>Cùng khách hàng Nhật cụ thể hóa "thời gian thực" thành các mục tiêu đo được: cập nhật phải đến trong bao lâu, cần phục vụ bao nhiêu cơ sở và ngân sách tối đa là bao nhiêu</li><li>Cho đội so sánh ba phương án kỹ thuật, rồi chọn phương án cân bằng nhất giữa thời gian triển khai và chi phí vận hành</li><li>Thống nhất thiết kế chỉ gửi cập nhật đến cơ sở đang hoạt động, nên cơ sở không dùng thì không tốn chi phí</li><li>Lên kế hoạch triển khai theo từng giai đoạn và tổ chức review thiết kế, để nền tảng mở rộng lên hơn 500k thiết bị mà không phải làm lại</li><li>Vẫn đang phát triển: mỗi tháng lên kế hoạch và phát hành tính năng mới cùng khách hàng</li>',
+      'ms.f1h': 'Hồ sơ chăm sóc', 'ms.f1': 'dữ liệu sức khỏe &amp; lịch sinh hoạt',
+      'ms.e1': '&#9660; đồng bộ lên cloud, chỉ cho cơ sở đang hoạt động',
+      'ms.f2h': 'Kho dữ liệu trên cloud', 'ms.f2': 'luôn giữ bản mới nhất',
+      'ms.e2': '&#9660; gửi tín hiệu ngắn "có dữ liệu mới" tới từng cơ sở',
+      'ms.f3h': 'Kết nối trực tiếp', 'ms.f3': 'biết cơ sở nào đang online',
+      'ms.e3': '&#9660; thiết bị tự lấy dữ liệu mới nhất',
+      'ms.f4h': 'Thiết bị nhân viên · 150k', 'ms.f4': 'dự kiến 500k+',
+      'ms.k2': 'VẬN HÀNH · DỮ LIỆU',
+      'ms.h2': 'Chuyển xử lý dữ liệu lên cloud',
+      'ms.l2a': '<b>1h → 5min</b><small>thời gian xử lý</small>', 'ms.l2b': '<b>HÀNG TRIỆU</b><small>bản ghi mỗi lần chạy</small>',
+      'ms.b2': 'Dữ liệu văn phòng và thanh toán được xử lý trên máy cục bộ. Mỗi lần chạy mất một giờ, trong khi khối lượng dữ liệu tăng liên tục từ vài chục nghìn lên hàng triệu bản ghi.',
+      'ms.s2': '<li>Xác định phạm vi chuyển việc xử lý lên cloud</li><li>Thống nhất mục tiêu tốc độ với khách hàng và lên kế hoạch chuyển đổi để việc tính phí hằng tháng không bị gián đoạn</li><li>Kết quả hiển thị trên dashboard để khách hàng xem bất cứ lúc nào</li>',
+      'ms.k3': 'GIÁO DỤC',
+      'ms.h3': 'Lớp học trực tuyến với Google Workspace',
+      'ms.l3a': '<b>300+</b><small>người dùng</small>',
+      'ms.b3': 'Một trường cao đẳng vẫn điểm danh bằng cách gọi tên và quản lý video bài giảng thủ công.',
+      'ms.s3': '<li>Đề xuất kết nối hệ thống của trường với Google Workspace và Google Meet, dẫn dắt từ khâu lấy yêu cầu đến bàn giao</li><li>Điểm danh bán tự động thay cho gọi tên</li><li>Video bài giảng được lưu trữ tự động</li>',
+      'ms.k4': 'SẢN PHẨM MỚI',
+      'ms.h4': 'Nền tảng đặt chỗ không gian làm việc',
+      'ms.l4a': '<b>7</b><small>thành viên</small>', 'ms.l4b': '<b>NGÀY 1</b><small>có AI hỗ trợ</small>',
+      'ms.b4': 'Một sản phẩm đặt chỗ mới cho không gian làm việc chung, bắt đầu từ con số không: chưa có đội, chưa có hạ tầng, chưa có quy trình.',
+      'ms.s4': '<li>Xây dựng đội gồm 4 lập trình viên, 2 tester và 1 designer dưới một dev lead</li><li>Chịu trách nhiệm lộ trình, ước lượng và review đặc tả với khách hàng đến khi ra mắt</li><li>Thiết lập hạ tầng và cách làm việc có AI hỗ trợ ngay từ ngày đầu, giúp đội đi nhanh và bớt thao tác thủ công</li>',
+      'ms.note': '<span class="label">GHI CHÚ SAVE FILE</span>Dự án cho khách hàng Nhật Bản nên không đăng ảnh chụp màn hình. Đã bàn giao 3 hệ thống doanh nghiệp và 2 hệ thống nội bộ, phục vụ 400 khách hàng doanh nghiệp và hơn 7.000 người dùng. Tên khách hàng và tên công cụ nội bộ được giữ kín.',
+      'hl.title': 'THÀNH TÍCH NỔI BẬT',
+      'hl.h1': 'Kiến trúc giải pháp', 'hl.p1': 'Thiết kế kiến trúc cloud-native trên AWS, dẫn dắt việc chọn công nghệ và thiết kế hệ thống doanh nghiệp dễ mở rộng.',
+      'hl.h2': 'Kiến trúc cơ sở dữ liệu', 'hl.p2': 'Thiết kế mô hình dữ liệu ngành y tế, tối ưu cơ sở dữ liệu lớn hàng triệu bản ghi, chuyên tối ưu hiệu năng truy vấn và thời gian thực thi.',
+      'hl.h3': 'Tiêu chuẩn kỹ thuật', 'hl.p3': 'Xây dựng chuẩn viết code, định nghĩa quy trình review và nâng cao quản trị chất lượng phần mềm.',
+      'hl.h4': 'Vận hành production', 'hl.p4': 'Dẫn dắt phân tích nguyên nhân gốc, xử lý sự cố production, xây dựng chiến lược giám sát và độ tin cậy.',
+      'sk.title': 'CÂY KỸ NĂNG', 'sk.inv': 'inventory.txt — KỸ NĂNG KỸ THUẬT',
+      'sk.lang': 'NGÔN NGỮ', 'sk.be': 'BACKEND', 'sk.fe': 'FRONTEND', 'sk.db': 'CƠ SỞ DỮ LIỆU', 'sk.cloud': 'CLOUD',
+      'cr.title': 'HUY HIỆU &amp; VẬT PHẨM',
+      'cr.edu': '<b>HUTECH</b><span>Đại học Công nghệ TP. Hồ Chí Minh<br>Cử nhân Công nghệ Thông tin<br>Chuyên ngành: Hệ thống Thông tin</span>',
+      'cr.vi': '<b>Tiếng Việt</b><small>Bản ngữ</small>',
+      'cr.en': '<b>Tiếng Anh</b><small>Trung cấp</small>',
+      'cr.ja': '<b>Tiếng Nhật</b><small>JLPT N3</small>',
+      'ct.title': 'CÙNG NHAU<br>XÂY DỰNG NHÉ',
+      'ct.p': 'Bạn có dự án hoặc vị trí phù hợp? Hãy nhắn cho tôi.',
+      'ct.bye': 'CẢM ƠN BẠN ĐÃ GHÉ THĂM!',
+      'ft.made': 'LÀM BẰNG PIXEL TẠI TP. HỒ CHÍ MINH',
+      'top.aria': 'Lên đầu trang'
+    };
     // tags are matched by their English text (several appear in more than one place)
-    const TAGS = {
+    const TAGS_JA = {
       'TEAM LEAD': 'チームリーダー', 'SOLUTION ARCHITECT': 'ソリューションアーキテクト', 'FULL STACK ENGINEER': 'フルスタックエンジニア',
       'Solution Architecture': 'ソリューションアーキテクチャ', 'Team Leadership': 'チームリーダーシップ',
       'Requirement Analysis': '要件分析', 'Database Design': 'データベース設計', 'UI/UX Design': 'UI/UXデザイン',
@@ -881,12 +1178,34 @@
       'System Architecture': 'システムアーキテクチャ', 'Cloud Architecture': 'クラウドアーキテクチャ',
       'Scalability Planning': 'スケーラビリティ設計', 'System Integration Design': 'システム連携設計',
       'Performance Engineering': 'パフォーマンスエンジニアリング', 'AWS & GCP Services': 'AWS・GCPサービス',
-      'Infra Design': 'インフラ設計', 'System Design': 'システム設計', 'Monitoring': '監視'
+      'Infra Design': 'インフラ設計', 'System Design': 'システム設計', 'Monitoring': '監視',
+      'Cost Optimization': 'コスト最適化', 'Release Planning': 'リリース計画', 'Scope Planning': 'スコープ定義',
+      'Cloud Migration': 'クラウド移行', 'Solution Proposal': 'ソリューション提案', 'Process Automation': '業務の自動化',
+      'Team Building': 'チームづくり', 'Roadmap Planning': 'ロードマップ策定'
+    };
+    const TAGS_VI = {
+      'TEAM LEAD': 'TRƯỞNG NHÓM', 'SOLUTION ARCHITECT': 'KIẾN TRÚC SƯ GIẢI PHÁP', 'FULL STACK ENGINEER': 'KỸ SƯ FULL STACK',
+      'Solution Architecture': 'Kiến trúc giải pháp', 'Team Leadership': 'Dẫn dắt đội ngũ',
+      'Requirement Analysis': 'Phân tích yêu cầu', 'Database Design': 'Thiết kế cơ sở dữ liệu', 'UI/UX Design': 'Thiết kế UI/UX',
+      'Infrastructure Planning': 'Hoạch định hạ tầng', 'Technical Governance': 'Quản trị kỹ thuật', 'Quality Assurance': 'Đảm bảo chất lượng',
+      'Stakeholder Management': 'Quản lý các bên liên quan', 'Technical Leadership': 'Lãnh đạo kỹ thuật',
+      'Engineering Team Management': 'Quản lý đội kỹ sư', 'Agile Project Delivery': 'Triển khai dự án Agile',
+      'Technical Mentoring': 'Kèm cặp kỹ thuật', 'Resource Planning': 'Hoạch định nguồn lực',
+      'Software Quality Governance': 'Quản trị chất lượng phần mềm', 'Risk Management': 'Quản lý rủi ro',
+      'System Architecture': 'Kiến trúc hệ thống', 'Cloud Architecture': 'Kiến trúc cloud',
+      'Scalability Planning': 'Hoạch định mở rộng', 'System Integration Design': 'Thiết kế tích hợp hệ thống',
+      'Performance Engineering': 'Tối ưu hiệu năng', 'AWS & GCP Services': 'Dịch vụ AWS & GCP',
+      'Infra Design': 'Thiết kế hạ tầng', 'System Design': 'Thiết kế hệ thống', 'Monitoring': 'Giám sát',
+      'Cost Optimization': 'Tối ưu chi phí', 'Release Planning': 'Kế hoạch phát hành', 'Scope Planning': 'Xác định phạm vi',
+      'Cloud Migration': 'Chuyển đổi lên cloud', 'Solution Proposal': 'Đề xuất giải pháp', 'Process Automation': 'Tự động hóa quy trình',
+      'Team Building': 'Xây dựng đội ngũ', 'Roadmap Planning': 'Lập lộ trình'
     };
     const META = {
       en: { title: document.title, hint: document.getElementById('screen')?.title },
-      ja: { title: 'Duong Nhat Tinh — チームリーダー | ソリューションアーキテクト', hint: 'ホバー（タップ）で元の写真を表示' }
+      ja: { title: 'Duong Nhat Tinh — チームリーダー | ソリューションアーキテクト', hint: 'ホバー（タップ）で元の写真を表示' },
+      vi: { title: 'Duong Nhat Tinh — Trưởng nhóm | Kiến trúc sư giải pháp', hint: 'Rê chuột (hoặc chạm) để xem ảnh gốc' }
     };
+    const DICT = { ja: JA, vi: VI }, TAGS = { ja: TAGS_JA, vi: TAGS_VI };
     const nodes = [...document.querySelectorAll('[data-i18n]')];
     const tags = [...document.querySelectorAll('.tag')];
     const EN = new Map(nodes.map(el => [el, el.innerHTML]));      // English straight from the markup
@@ -895,10 +1214,11 @@
     arias.forEach(el => el.dataset.en = el.getAttribute('aria-label'));
 
     function setLang(lang) {
-      const ja = lang === 'ja';
+      if (!META[lang]) lang = 'en';
+      const dict = DICT[lang] || {}, tagMap = TAGS[lang] || {};
       document.documentElement.lang = lang;
       nodes.forEach(el => {
-        const html = ja ? (JA[el.dataset.i18n] ?? EN.get(el)) : EN.get(el);
+        const html = dict[el.dataset.i18n] ?? EN.get(el);
         if (el.hasAttribute('data-type')) {                          // typewriter titles
           const tmp = document.createElement('span'); tmp.innerHTML = html;
           el.dataset.full = tmp.textContent; el.setAttribute('aria-label', tmp.textContent);
@@ -907,8 +1227,8 @@
           el.innerHTML = html + html;                                 // marquee runs two copies
         } else el.innerHTML = html;
       });
-      tags.forEach(el => el.textContent = ja ? (TAGS[el.dataset.en] ?? el.dataset.en) : el.dataset.en);
-      arias.forEach(el => el.setAttribute('aria-label', ja ? (JA[el.dataset.i18nAria] ?? el.dataset.en) : el.dataset.en));
+      tags.forEach(el => el.textContent = tagMap[el.dataset.en] ?? el.dataset.en);
+      arias.forEach(el => el.setAttribute('aria-label', dict[el.dataset.i18nAria] ?? el.dataset.en));
       document.title = META[lang].title;
       const screen = document.getElementById('screen'); if (screen) screen.title = META[lang].hint;
       document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
@@ -917,9 +1237,10 @@
     window.setLang = setLang;
 
     let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
-    // first visit: Japanese only when it is the browser's preferred language
-    const initial = saved || (/^ja\b/i.test((navigator.languages || [])[0] || navigator.language || '') ? 'ja' : 'en');
-    if (initial === 'ja') setLang('ja');
+    // first visit: Japanese or Vietnamese only when it is the browser's preferred language
+    const pref = (navigator.languages || [])[0] || navigator.language || '';
+    const initial = saved || (/^ja\b/i.test(pref) ? 'ja' : /^vi\b/i.test(pref) ? 'vi' : 'en');
+    if (initial !== 'en') setLang(initial);
     else document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === 'en')));
     document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   })();
@@ -944,6 +1265,7 @@
       pin:      ['..kkkk..','.kllllk.','kllkkllk','kllkkllk','kllllllk','.kllllk.','..kllk..','...kk...'],
       star:     ['...k...','..kbk..','kkkbkkk','.kbbbk.','.kbkbk.','.k...k.'],
       heart:    ['.kk...kk.','kbbk.kbbk','kbbbkbbbk','kbbbbbbbk','.kbbbbbk.','..kbbbk..','...kbk...','....k....'],
+      flag:     ['kk.........','kkkkkkkkkkk','kkllbbllbbk','kkbbllbbllk','kkllbbllbbk','kkkkkkkkkkk','kk.........','kk.........','kk.........','kk.........','kk.........'],
       spark:    ['...k...','...k...','..kbk..','kkbbbkk','..kbk..','...k...','...k...'],
       up:       ['....w....','...www...','..wwwww..','.wwwwwww.','wwwwwwwww','...www...','...www...','...www...'],
       coin:     ['..kkkk..','.kyyyyk.','kygyyyok','kgyggyok','kgyggyok','kgyggyok','kgyggyok','kyyyyyok','.kyoook.','..kkkk..']
@@ -1035,7 +1357,7 @@
     const spy = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
     }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+    document.querySelectorAll('main section[id], .sea section[id]').forEach(s => spy.observe(s));
 
     /* ---------- EXP bar = scroll progress, in 20 chunky steps ---------- */
     const fill = document.querySelector('.exp-fill'), pct = document.getElementById('expPct'), hint = document.querySelector('.scroll-hint');
