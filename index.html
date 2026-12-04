@@ -105,6 +105,30 @@
     .tag { display: inline-block; font-size: 13px; padding: 3px 9px; border: 2px solid var(--ink); background: var(--white); }
     .tag.hot { background: var(--blue-l); }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* "Wonder-warp" hover: a scrolling diagonal-stripe fill rises from the bottom edge
+       and the tag springs up slightly. --wa = stripe/accent tone, --wb = gap tone. */
+    .tag {
+      --wa: var(--blue-l); --wb: var(--blue-xl); --wo: 35%;
+      --ease: cubic-bezier(.21, 1, .34, 1); --spring: cubic-bezier(.34, 1.64, .64, 1);
+      position: relative; isolation: isolate; cursor: default;
+    }
+    .tag.hot { --wa: var(--blue); --wb: var(--blue-l); --wo: 78%; }
+    .tag::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(to right, transparent, color-mix(in srgb, var(--wa), transparent var(--wo))),
+        repeating-linear-gradient(135deg, var(--wa) 0 2px, var(--wb) 2px 8px);
+      animation: warp-scroll 1s steps(11) infinite paused;
+      clip-path: inset(100% 30% 0 30%);
+      transition: clip-path .45s var(--ease);
+    }
+    @keyframes warp-scroll { to { background-position-x: 0, -11px; } }
+    @media (hover: hover) and (pointer: fine) {
+      .tag { transition: transform .3s var(--spring); }
+      .tag:hover { transform: scaleX(1.025) scaleY(1.08); }
+      .tag:hover::before { clip-path: inset(0); animation-play-state: running; }
+    }
     .label { font-family: var(--label); font-size: 12px; color: var(--blue); letter-spacing: .5px; }
 
     ul.px-list { list-style: none; }
@@ -136,13 +160,31 @@
     .crt-wrap { position: relative; justify-self: center; width: min(360px, 80vw); }
     .crt { background: var(--white); border: 4px solid var(--ink); padding: 18px 18px 12px; box-shadow: 8px 8px 0 var(--blue-l); }
     .screen { position: relative; border: 4px solid var(--ink); background: var(--ink); aspect-ratio: 1; overflow: hidden; cursor: pointer; }
-    .screen canvas, .screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .screen canvas { image-rendering: pixelated; }
-    .screen img { object-fit: cover; object-position: 50% 30%; opacity: 0; transition: opacity .25s steps(4); }
-    .screen:hover img, .screen.hd img { opacity: 1; }
+    .screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    /* real photo sits underneath; crop matches the pixel portrait so the two line up cell for cell */
+    .screen .real-photo { object-fit: cover; object-position: 50% 43%; }
+    .screen .px-photo { image-rendering: pixelated; transition: opacity 0s .2s; }
+    .screen:hover .px-photo, .screen.hd .px-photo { opacity: 0; }          /* no-JS fallback */
     .screen:hover::after, .screen.hd::after { opacity: 0; }
+
+    /* "Pixel-bolt" hover: the pixel portrait is cut into 12x12 cells that switch off in
+       stepped waves (delay = --i x 55ms) from the top-left corner, revealing the photo. */
+    .screen.bolt .px-photo { display: none; }
+    .bolt-grid { position: absolute; inset: 0; z-index: 1; }
+    .bolt-grid i {
+      position: absolute; background-image: url(assets/avatar-pixel.png); background-repeat: no-repeat;
+      image-rendering: pixelated; transition: opacity 0s calc(var(--i) * 55ms);
+    }
+    .screen:hover .bolt-grid i, .screen.hd .bolt-grid i { opacity: 0; }
+
+    /* bubble text re-types itself while the photo is revealed */
+    .bubble-txt { display: grid; }
+    .bubble-txt > span, .bubble-txt::after { grid-area: 1 / 1; }
+    .bubble-txt::after { content: attr(data-text); white-space: nowrap; overflow: hidden; width: 0; }
+    .crt-wrap:has(.screen:hover) .bubble-txt > span, .crt-wrap:has(.screen.hd) .bubble-txt > span { opacity: 0; }
+    .crt-wrap:has(.screen:hover) .bubble-txt::after, .crt-wrap:has(.screen.hd) .bubble-txt::after { width: 100%; transition: width .5s steps(13); }
     .screen::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
       background: repeating-linear-gradient(0deg, rgba(28, 42, 94, .18) 0 2px, transparent 2px 4px);
     }
     .chin { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-family: var(--label); font-size: 10px; }
@@ -151,11 +193,18 @@
     .neck { width: 34%; height: 18px; margin: 0 auto; border: 4px solid var(--ink); border-top: 0; background: var(--white); }
     .base { width: 74%; height: 22px; margin: 0 auto; border: 4px solid var(--ink); background: var(--white); box-shadow: 8px 8px 0 var(--blue-l); }
     .bubble {
-      position: absolute; top: -26px; left: -46px; font-family: var(--label); font-size: 12px;
+      /* Anchored to the monitor's top-left corner (= .crt-wrap's top-left):
+         bubble sits up and to the left, its tail tip lands on the corner. */
+      position: absolute; bottom: calc(100% + 14px); right: calc(100% + 4px);
+      white-space: nowrap; font-family: var(--label); font-size: 12px; z-index: 2;
       background: var(--white); border: var(--px) solid var(--ink); padding: 8px 12px; box-shadow: 4px 4px 0 var(--blue-l);
       animation: bob 2s steps(2) infinite;
     }
-    .bubble::after { content: ""; position: absolute; right: 18px; bottom: -11px; width: 12px; height: 12px; background: var(--white); border-right: var(--px) solid var(--ink); border-bottom: var(--px) solid var(--ink); transform: skewX(-30deg); }
+    /* Tail: solid triangle from the bubble's bottom-right edge, pointing down-right at the corner */
+    .bubble::after {
+      content: ""; position: absolute; top: 100%; right: -11px; width: 26px; height: 22px;
+      background: var(--ink); clip-path: polygon(0 0, 55% 0, 100% 100%);
+    }
     @keyframes bob { 50% { transform: translateY(-4px); } }
     .stamp {
       position: absolute; right: -18px; bottom: 54px; font-family: var(--label); font-size: 11px; text-align: center; line-height: 1.3;
@@ -288,7 +337,9 @@
       .inv-row { grid-template-columns: 1fr; gap: 8px; }
       .sec-head h2 { white-space: normal; }
       .sec-line { display: none; }
-      .bubble { left: -8px; top: -34px; }
+      /* No room on the left: open the bubble to the right, tail points down-left at the same corner */
+      .bubble { right: auto; left: 15px; }
+      .bubble::after { right: auto; left: -14px; clip-path: polygon(45% 0, 100% 0, 0 100%); }
       .stamp { right: -8px; }
       .win-body { padding: 18px; }
     }
@@ -369,11 +420,11 @@
       </div>
 
       <div class="crt-wrap r win-pop">
-        <div class="bubble">HELLO, WORLD!</div>
+        <div class="bubble"><span class="bubble-txt" data-text="HELLO, WORLD!"><span>HELLO, WORLD!</span></span></div>
         <div class="crt">
           <div class="screen" id="screen" title="Hover (or tap) to see the original photo">
-            <canvas id="avatar" aria-label="Pixel portrait of Duong Nhat Tinh"></canvas>
-            <img src="assets/avatar.jpg" alt="Portrait of Duong Nhat Tinh" />
+            <img class="real-photo" src="assets/avatar.jpg" alt="Portrait of Duong Nhat Tinh" />
+            <img class="px-photo" src="assets/avatar-pixel.png" alt="" />
           </div>
           <div class="chin"><span>DNT-95</span><span class="vents"></span><span class="led"></span></div>
         </div>
@@ -729,31 +780,35 @@
     /* ---------- marquee: duplicate content for seamless loop ---------- */
     const run = document.getElementById('run'); run.innerHTML += run.innerHTML;
 
-    /* ---------- pixel-art portrait: downsample + 5-tone blue + ordered dithering ---------- */
-    const img = new Image();
-    img.onload = () => {
-      const N = 60, c = document.getElementById('avatar'), x = c.getContext('2d');
-      c.width = N; c.height = N;
-      const s = Math.min(img.width, img.height);
-      x.drawImage(img, (img.width - s) / 2, img.height * 0.08, s, s, 0, 0, N, N);
-      try {
-        const d = x.getImageData(0, 0, N, N), p = d.data;
-        const pal = [[28,42,94],[58,91,199],[122,150,222],[197,211,242],[246,243,234]];
-        const bayer = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-        const L = []; let lo = 1, hi = 0;
-        for (let i = 0; i < p.length; i += 4) { const l = (0.299*p[i] + 0.587*p[i+1] + 0.114*p[i+2]) / 255; L.push(l); lo = Math.min(lo, l); hi = Math.max(hi, l); }
-        for (let i = 0, j = 0; i < p.length; i += 4, j++) {
-          const px = j % N, py = (j / N) | 0;
-          let l = (L[j] - lo) / ((hi - lo) || 1);
-          l += (bayer[py % 4][px % 4] / 16 - 0.5) / 5;
-          const k = Math.max(0, Math.min(4, Math.floor(l * 5)));
-          [p[i], p[i+1], p[i+2]] = pal[k];
-        }
-        x.putImageData(d, 0, 0);
-      } catch (e) { /* opened via file:// — keep plain pixelated colors */ }
-    };
-    img.src = 'assets/avatar.jpg';
-    document.getElementById('screen').addEventListener('click', e => e.currentTarget.classList.toggle('hd'));
+    /* Pixel portrait is a pre-rendered 60x60 PNG (5-tone blue, ordered dithering): same look on file:// and on a host.
+       Hover reveals the original photo on desktop; tap toggles it on touch screens. */
+    const screen = document.getElementById('screen');
+    screen.addEventListener('click', () => screen.classList.toggle('hd'));
+
+    /* ---------- pixel-bolt cells: 12x12 slices of the pixel portrait ---------- */
+    const GRID = 12, BANDS = 7, grid = document.createElement('div'), cells = [];
+    grid.className = 'bolt-grid';
+    for (let r = 0; r < GRID; r++) for (let c = 0; c < GRID; c++) {
+      const el = document.createElement('i');
+      // diagonal wave from the top-left corner, with a ragged (bolt-like) edge
+      const band = Math.floor((r + c) / (2 * GRID - 1) * BANDS) + (Math.random() < 0.35 ? 1 : 0);
+      el.style.setProperty('--i', band);
+      grid.appendChild(el); cells.push([el, r, c]);
+    }
+    screen.appendChild(grid);
+    // integer-pixel cell edges so the slices tile seamlessly at any size
+    function layoutCells() {
+      const W = grid.clientWidth, H = grid.clientHeight;
+      cells.forEach(([el, r, c]) => {
+        const x0 = Math.round(c * W / GRID), x1 = Math.round((c + 1) * W / GRID);
+        const y0 = Math.round(r * H / GRID), y1 = Math.round((r + 1) * H / GRID);
+        el.style.cssText += `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px;` +
+          `background-size:${W}px ${H}px;background-position:${-x0}px ${-y0}px;`;
+      });
+    }
+    layoutCells();
+    if ('ResizeObserver' in window) new ResizeObserver(layoutCells).observe(grid);
+    screen.classList.add('bolt');
 
     /* ---------- nav ---------- */
     const menu = document.querySelector('.nav ul');
