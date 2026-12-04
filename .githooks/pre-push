@@ -1,0 +1,33 @@
+#!/bin/sh
+# Block a push that changes site pages without updating CONTENT.md.
+# Bypass for style-only changes: git push --no-verify
+
+zero=0000000000000000000000000000000000000000
+
+while read local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue          # deleting a branch
+
+  if [ "$remote_sha" = "$zero" ]; then
+    # New branch: compare against what the remote already has.
+    range="$local_sha --not --remotes"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+
+  changed=$(git log --name-only --format= $range | sort -u)
+  [ -z "$changed" ] && continue
+
+  pages=$(printf '%s\n' "$changed" | grep -E '\.html$' | grep -v '^design-system/')
+  if [ -n "$pages" ] && ! printf '%s\n' "$changed" | grep -qx 'CONTENT.md'; then
+    echo ""
+    echo "pre-push: these pages changed but CONTENT.md did not:"
+    printf '  %s\n' $pages
+    echo ""
+    echo "Update CONTENT.md (content + a Changelog line) and commit it,"
+    echo "or push with --no-verify if the change is style-only."
+    echo ""
+    exit 1
+  fi
+done
+
+exit 0
