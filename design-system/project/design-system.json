@@ -1,0 +1,171 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T06:15:44Z"
+  },
+  "title": "DNT Pixel",
+  "namespace": "DNTPixel",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Icons",
+    "Portrait"
+  ],
+  "assetGroups": {
+    "Icons": {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "computer.svg",
+        "user.svg",
+        "brief.svg",
+        "trophy.svg",
+        "bolt.svg",
+        "badge.svg",
+        "cap.svg",
+        "cloud.svg",
+        "db.svg",
+        "code.svg",
+        "pulse.svg",
+        "mail.svg",
+        "phone.svg",
+        "pin.svg",
+        "star.svg",
+        "heart.svg",
+        "spark.svg"
+      ],
+      "files": {
+        "computer.svg": {
+          "name": "computer.svg",
+          "blob": "86aa9c4abf0a3b4c381523290aab7722",
+          "size": 1895,
+          "type": "image/svg+xml"
+        },
+        "user.svg": {
+          "name": "user.svg",
+          "blob": "d1f64ffd0c1b93e28561e4f4c1e32972",
+          "size": 1583,
+          "type": "image/svg+xml"
+        },
+        "brief.svg": {
+          "name": "brief.svg",
+          "blob": "bb2f05266fa2b3234ff211cae17eb082",
+          "size": 1645,
+          "type": "image/svg+xml"
+        },
+        "trophy.svg": {
+          "name": "trophy.svg",
+          "blob": "33f168507a3fa23fe958f52485634f85",
+          "size": 1767,
+          "type": "image/svg+xml"
+        },
+        "bolt.svg": {
+          "name": "bolt.svg",
+          "blob": "b7cb4039d07b82204b9dcce2bc189e03",
+          "size": 1704,
+          "type": "image/svg+xml"
+        },
+        "badge.svg": {
+          "name": "badge.svg",
+          "blob": "cdcfa2a459dd59650f6f78c6a89da601",
+          "size": 2436,
+          "type": "image/svg+xml"
+        },
+        "cap.svg": {
+          "name": "cap.svg",
+          "blob": "f6e96cc7c5ba377956fdf290ec0ad541",
+          "size": 1642,
+          "type": "image/svg+xml"
+        },
+        "cloud.svg": {
+          "name": "cloud.svg",
+          "blob": "df8d963186d8dbc9e95fff8a1fc31065",
+          "size": 1222,
+          "type": "image/svg+xml"
+        },
+        "db.svg": {
+          "name": "db.svg",
+          "blob": "b18a0ddada355ec815b887485b24fd3a",
+          "size": 1948,
+          "type": "image/svg+xml"
+        },
+        "code.svg": {
+          "name": "code.svg",
+          "blob": "1fc544814cfb66722f5f7207659272e9",
+          "size": 1527,
+          "type": "image/svg+xml"
+        },
+        "pulse.svg": {
+          "name": "pulse.svg",
+          "blob": "fc8423ca6f917d26c1917cb2e7d01e65",
+          "size": 788,
+          "type": "image/svg+xml"
+        },
+        "mail.svg": {
+          "name": "mail.svg",
+          "blob": "053c2f5ed7169db4575f741b82c93ac1",
+          "size": 1766,
+          "type": "image/svg+xml"
+        },
+        "phone.svg": {
+          "name": "phone.svg",
+          "blob": "df03028919651b7707201734f063fea4",
+          "size": 1825,
+          "type": "image/svg+xml"
+        },
+        "pin.svg": {
+          "name": "pin.svg",
+          "blob": "4d7ca45c34ed7cd10d6f46a9084a0083",
+          "size": 1580,
+          "type": "image/svg+xml"
+        },
+        "star.svg": {
+          "name": "star.svg",
+          "blob": "039433b079701e7cc9c30e718c87bced",
+          "size": 1153,
+          "type": "image/svg+xml"
+        },
+        "heart.svg": {
+          "name": "heart.svg",
+          "blob": "80332a00e2f47e3b03c3d7129110c540",
+          "size": 1702,
+          "type": "image/svg+xml"
+        },
+        "spark.svg": {
+          "name": "spark.svg",
+          "blob": "b180c04597df972b5391fc0fdad1f45b",
+          "size": 909,
+          "type": "image/svg+xml"
+        }
+      }
+    },
+    "Portrait": {
+      "name": "Portrait",
+      "tile": "m",
+      "order": [
+        "avatar-pixel.png"
+      ],
+      "files": {
+        "avatar-pixel.png": {
+          "name": "avatar-pixel.png",
+          "blob": "01d7f31737ada2a8612c6eabc7cbbbf7",
+          "size": 2570,
+          "type": "image/png"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Stephen-Duong",
+    "at": "2026-12-04T06:15:44Z",
+    "via": "Claude Code",
+    "note": "Built from index.html of the resume site: tokens, 15 components, 17 pixel icons, portrait."
+  }
+}

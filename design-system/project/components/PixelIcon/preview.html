@@ -1,0 +1,5 @@
+<!-- @dsCard group="Icons" height=300 -->
+<div class="dnt" style="padding:28px 28px 32px;min-height:100%">
+<div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--space-5)"></div>
+</div>
+<script>var g=document.getElementById("grid");DNTPixel.names.forEach(function(n){var d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;background:var(--white);border:var(--border-thin) solid var(--ink)";d.innerHTML='<span class="px-ico" data-px="'+n+'" style="width:40px"></span><span style="font-size:11px">'+n+'</span>';g.appendChild(d);});DNTPixel.mountIcons();</script>

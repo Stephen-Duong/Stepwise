@@ -1,0 +1,45 @@
+<!-- @dsCard height=288 -->
+<div class="cover">
+  <!--
+    blocks: ink slab 168×168 (7×space-8) bleeding top-right; white window 216×144 (9×6 space-8) with a 24px ink title band and border-px frame; blue-l hard shadow offset 8px (shadow-crt); blue 96×96 bleeding bottom-right; blue-xl band 384×24 along the bottom.
+    arrangement: overlapping windows stacked like a desktop, right of x=480, every corner radius-none.
+    pattern: dot grid, 7×7 = 49 blue-l dots at space-8 pitch — "precise, technical, mono, a grid" and it is the page ground the site already uses.
+    scales: space-8 (24px) pitch and sizes, shadow-crt offset 8px, border-px 3px, radius-none.
+  -->
+  <svg class="art" viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+    <g class="dots"></g>
+    <rect class="ink" x="792" y="0" width="168" height="168"/>
+    <rect class="bluel" x="608" y="104" width="216" height="144"/>
+    <rect class="white frame" x="600" y="96" width="216" height="144"/>
+    <rect class="ink" x="600" y="96" width="216" height="24"/>
+    <rect class="blue" x="864" y="192" width="96" height="96"/>
+    <rect class="bluexl" x="480" y="264" width="384" height="24"/>
+  </svg>
+  <div class="name">
+    <div class="title">DNT Pixel</div>
+    <div class="tag">One blue on paper, drawn in 3px pixels.</div>
+  </div>
+</div>
+<script>
+  var g = document.querySelector('.dots'), ns = 'http://www.w3.org/2000/svg';
+  for (var r = 0; r < 7; r++) for (var c = 0; c < 7; c++) {
+    var d = document.createElementNS(ns, 'rect');
+    d.setAttribute('class', 'bluel'); d.setAttribute('width', 4); d.setAttribute('height', 4);
+    d.setAttribute('x', 502 + c * 24); d.setAttribute('y', 22 + r * 24);
+    g.appendChild(d);
+  }
+</script>
+<style>
+  html, body { margin: 0; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--paper); font-family: var(--font-mono); }
+  .art { position: absolute; inset: 0; }
+  .ink { fill: var(--ink); }
+  .blue { fill: var(--blue); }
+  .bluel { fill: var(--blue-l); }
+  .bluexl { fill: var(--blue-xl); }
+  .white { fill: var(--white); }
+  .frame { stroke: var(--ink); stroke-width: var(--border-px); }
+  .name { position: absolute; left: 48px; bottom: 40px; max-width: 440px; }
+  .title { font-size: 76px; line-height: .95; font-weight: 700; letter-spacing: -2px; color: var(--ink); white-space: nowrap; }
+  .tag { margin-top: 14px; font-size: 14px; color: var(--blue); }
+</style>
