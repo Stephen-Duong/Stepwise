@@ -21,17 +21,16 @@
       --blue-l: #c5d3f2;
       --blue-xl: #e4eaf8;
       --px: 3px;                 /* border "pixel" */
-      --head: "Space Mono", "Courier New", monospace;
-      --label: "Space Mono", "Courier New", monospace;
-      --body: "Space Mono", "Courier New", monospace;
+      /* Space Mono has no Japanese glyphs: kana/kanji fall through to a clean Japanese gothic */
+      --head: "Space Mono", "Courier New", "BIZ UDGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", monospace;
+      --label: "Space Mono", "Courier New", "BIZ UDGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", monospace;
+      --body: "Space Mono", "Courier New", "BIZ UDGothic", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       font-family: var(--body); font-size: 15px; line-height: 1.65; color: var(--ink);
       background-color: var(--paper);
-      background-image: radial-gradient(var(--blue-l) 1.2px, transparent 1.3px);
-      background-size: 24px 24px;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
@@ -306,7 +305,65 @@
     .contact .bye { margin-top: 30px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--label); font-size: 12px; }
     .contact .bye .px-ico { width: 20px; animation: twinkle 1s steps(2) infinite; }
 
-    footer { text-align: center; font-family: var(--label); font-size: 11px; padding: 44px 0; }
+    footer { display: grid; justify-items: center; gap: 16px; text-align: center; font-family: var(--label); font-size: 11px; padding: 40px 4vw 44px; }
+
+    /* EN / JA switch: a two-key pixel toggle, the active key is pressed in (ink) */
+    .lang-switch { display: inline-flex; align-items: stretch; border: var(--px) solid var(--ink); background: var(--white); box-shadow: 4px 4px 0 var(--blue-l); }
+    .lang-switch .ls-label { display: flex; align-items: center; padding: 0 10px; font-size: 10px; letter-spacing: 1px; color: var(--blue); border-right: var(--px) solid var(--ink); }
+    .lang-switch button {
+      font: 700 12px/1 var(--label); color: var(--ink); background: transparent; border: 0; padding: 8px 14px; cursor: pointer;
+      transition: background-color .15s steps(2), color .15s steps(2);
+    }
+    .lang-switch button + button { border-left: var(--px) solid var(--ink); }
+    .lang-switch button:hover { background: var(--blue-xl); }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); cursor: default; }
+    .lang-switch button:focus-visible { outline: var(--px) solid var(--blue); outline-offset: 2px; }
+
+    /* ============ BACK-TO-TOP BLOCK ============ */
+    .py { fill: #f4c542; } .pg { fill: #fff1b0; } .po { fill: #c98a12; }   /* coin gold */
+    .to-top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 40; width: 54px; height: 54px;
+      opacity: 0; visibility: hidden; transform: translateY(16px);
+      transition: opacity .2s steps(3), transform .2s steps(3), visibility 0s .2s;
+    }
+    .to-top.show, .to-top.busy { opacity: 1; visibility: visible; transform: none; transition: opacity .2s steps(3), transform .2s steps(3); }
+    .block {
+      position: relative; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%; cursor: pointer;
+      background: var(--blue); border: var(--px) solid var(--ink);
+      box-shadow: inset 3px 3px 0 #6d8ae0, inset -3px -3px 0 #2b4496, 4px 4px 0 var(--ink);
+    }
+    /* corner rivets */
+    .block::before {
+      content: ""; position: absolute; left: 5px; top: 5px; width: 3px; height: 3px; background: var(--ink);
+      box-shadow: 35px 0 0 var(--ink), 0 35px 0 var(--ink), 35px 35px 0 var(--ink);
+    }
+    .block .px-ico { width: 24px; }
+    .block:hover { background: #4a6bd6; }
+    .block:focus-visible { outline: var(--px) solid var(--blue); outline-offset: 3px; }
+    .block.bump { animation: bump .26s cubic-bezier(.3, .7, .4, 1); }
+    @keyframes bump { 0% { transform: none; } 40% { transform: translateY(-14px); } 75% { transform: translateY(2px); } 100% { transform: none; } }
+
+    /* the coin flies up out of the block, falls back a little, then is gone; it spins while airborne */
+    .coin {
+      position: absolute; left: 50%; top: 0; width: 24px; margin-left: -12px; pointer-events: none;
+      animation: coinFly .62s linear forwards;
+    }
+    .coin i { display: block; animation: coinSpin .24s steps(1) infinite; }
+    .coin svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+    @keyframes coinFly {
+      0%   { transform: translate(0, 0); opacity: 1; }
+      45%  { transform: translate(var(--dx), -96px); animation-timing-function: ease-in; }
+      90%  { transform: translate(var(--dx), -62px); opacity: 1; }
+      100% { transform: translate(var(--dx), -58px); opacity: 0; }
+    }
+    @keyframes coinSpin { 0% { transform: scaleX(1); } 25% { transform: scaleX(.55); } 50% { transform: scaleX(.18); } 75% { transform: scaleX(.55); } }
+    .score {
+      position: absolute; left: 50%; top: -70px; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+      font: 700 12px/1 var(--label); color: var(--ink); text-shadow: 2px 2px 0 var(--paper);
+      opacity: 0; animation: score .7s .5s steps(7) forwards;
+    }
+    @keyframes score { 0% { opacity: 1; transform: translate(-50%, 0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -24px); } }
+    @media (max-width: 760px) { .to-top { right: 14px; bottom: 14px; } }
 
     /* ============ SCROLL REVEAL (8-bit stepped) ============ */
     .js .r { opacity: 0; }
@@ -344,13 +401,20 @@
       .win-body { padding: 18px; }
     }
 
+    /* ============ PIXEL SAKURA BACKGROUND ============ */
+    #sakura {
+      position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      #sakura { display: none; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .js .r { opacity: 1; }
       #boot { display: none !important; }
     }
     @media print {
-      #boot, .nav, .scroll-hint, .marquee, .cta, footer { display: none !important; }
+      #boot, #sakura, .to-top, .nav, .scroll-hint, .marquee, .cta, footer { display: none !important; }
       .js .r { opacity: 1 !important; animation: none !important; }
       body { background: #fff; }
       .sec { padding-top: 28px; }
@@ -359,6 +423,7 @@
   </style>
 </head>
 <body>
+  <canvas id="sakura" aria-hidden="true"></canvas>
 
   <!-- ============ BOOT ============ -->
   <div id="boot" aria-hidden="true">
@@ -366,7 +431,7 @@
       <p>DNT-OS v1.0 &nbsp;(C) 2017-<span class="yr"></span></p>
       <p>&gt; LOADING RESUME.EXE ...</p>
       <div class="boot-bar"><i></i></div>
-      <small>CLICK TO SKIP</small>
+      <small data-i18n="boot.skip">CLICK TO SKIP</small>
     </div>
   </div>
 
@@ -375,26 +440,20 @@
     <div class="wrap">
       <a href="#top" class="brand"><span class="px-ico" data-px="computer"></span>DNT</a>
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Quests</a></li>
-        <li><a href="#highlights">Wins</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#credentials">Creds</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#experience" data-i18n="nav.quests">Quests</a></li>
+        <li><a href="#highlights" data-i18n="nav.wins">Wins</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#credentials" data-i18n="nav.creds">Creds</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
-      <button class="menu-btn" aria-label="Open menu">MENU</button>
+      <button class="menu-btn" aria-label="Open menu" data-i18n="nav.menu">MENU</button>
     </div>
     <div class="exp" aria-hidden="true">EXP <div class="exp-track"><div class="exp-fill"></div></div><b id="expPct">0%</b></div>
   </nav>
 
   <!-- ============ HERO ============ -->
   <header class="hero" id="top">
-    <span class="spark px-ico" data-px="spark" style="top:60px;left:46%"></span>
-    <span class="spark px-ico" data-px="spark" style="top:150px;left:4%"></span>
-    <span class="spark px-ico" data-px="spark" style="top:420px;left:52%"></span>
-    <span class="spark px-ico" data-px="spark" style="top:90px;right:5%"></span>
-    <span class="spark px-ico" data-px="spark" style="bottom:120px;right:9%"></span>
-
     <div class="wrap">
       <div>
         <div class="prompt r">C:\&gt; WHOAMI<span class="blink">_</span></div>
@@ -404,18 +463,18 @@
           <span class="tag">SOLUTION ARCHITECT</span>
           <span class="tag">FULL STACK ENGINEER</span>
         </div>
-        <p class="lead r">
+        <p class="lead r" data-i18n="hero.lead">
           5+ years in software engineering and 4+ years leading cross-functional teams that deliver
           enterprise-grade solutions for Japanese customers.
         </p>
         <div class="contacts r">
           <a href="mailto:duongnhattinh95@gmail.com"><span class="px-ico" data-px="mail"></span>duongnhattinh95@gmail.com</a>
           <a href="tel:+84919837096"><span class="px-ico" data-px="phone"></span>0919 837 096</a>
-          <span><span class="px-ico" data-px="pin"></span>Ho Chi Minh City, Vietnam</span>
+          <span><span class="px-ico" data-px="pin"></span><span data-i18n="hero.loc">Ho Chi Minh City, Vietnam</span></span>
         </div>
         <div class="cta r">
-          <a class="btn" href="#contact">CONTACT ME</a>
-          <a class="btn alt" href="#experience">VIEW QUESTS</a>
+          <a class="btn" href="#contact" data-i18n="hero.contact">CONTACT ME</a>
+          <a class="btn alt" href="#experience" data-i18n="hero.quests">VIEW QUESTS</a>
         </div>
       </div>
 
@@ -431,17 +490,17 @@
         <div class="neck"></div>
         <div class="base"></div>
         <div class="stamp">AWS<br>CERTIFIED<br>SA</div>
-        <div class="hd-hint">[ HOVER TO SEE THE REAL ME ]</div>
+        <div class="hd-hint" data-i18n="hero.hint">[ HOVER TO SEE THE REAL ME ]</div>
       </div>
     </div>
 
-    <div class="scroll-hint">&#9660; SCROLL TO START &#9660;</div>
+    <div class="scroll-hint" data-i18n="hero.scroll">&#9660; SCROLL TO START &#9660;</div>
   </header>
 
   <div class="marquee" aria-hidden="true">
     <div class="wrap">
-      <span class="now">NOW PLAYING</span>
-      <div class="track"><span class="run" id="run">
+      <span class="now" data-i18n="marquee.now">NOW PLAYING</span>
+      <div class="track"><span class="run" id="run" data-i18n="marquee.run">
         TEAM LEAD @ CARE CONNECT VIETNAM &nbsp;&#10022;&nbsp; TEAM OF 15 (11 DEV + 4 QA) &nbsp;&#10022;&nbsp; AWS COST -87% &nbsp;&#10022;&nbsp; DATA PIPELINE 1H &rarr; 5MIN &nbsp;&#10022;&nbsp; 400 CORPORATE CUSTOMERS &nbsp;&#10022;&nbsp; AWS CERTIFIED SOLUTIONS ARCHITECT &nbsp;&#10022;&nbsp; JAPANESE N3 &nbsp;&#10022;&nbsp;&nbsp;
       </span></div>
     </div>
@@ -452,15 +511,15 @@
     <!-- ============ 01 ABOUT ============ -->
     <section class="sec" id="about">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">01</span><h2 data-type>ABOUT ME</h2><span class="sec-line"></span><span class="px-ico" data-px="user"></span></div>
+        <div class="sec-head r"><span class="sec-no">01</span><h2 data-type data-i18n="about.title">ABOUT ME</h2><span class="sec-line"></span><span class="px-ico" data-px="user"></span></div>
         <div class="about">
           <div class="win r">
             <div class="win-bar"><span>about_me.txt</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
             <div class="win-body">
-              <p>Team lead with over <strong>5 years of experience</strong> in software engineering and <strong>4+ years leading cross-functional development teams</strong> delivering enterprise-grade solutions for Japanese customers.</p>
-              <p>Currently leading a team of <strong>15 professionals (11 Developers and 4 QA/Testers)</strong>.</p>
+              <p data-i18n="about.p1">Team lead with over <strong>5 years of experience</strong> in software engineering and <strong>4+ years leading cross-functional development teams</strong> delivering enterprise-grade solutions for Japanese customers.</p>
+              <p data-i18n="about.p2">Currently leading a team of <strong>15 professionals (11 Developers and 4 QA/Testers)</strong>.</p>
               <div class="resp">
-                <span class="label">&gt; RESPONSIBLE FOR</span>
+                <span class="label" data-i18n="about.resp">&gt; RESPONSIBLE FOR</span>
                 <div class="tags">
                   <span class="tag hot">Solution Architecture</span>
                   <span class="tag hot">Team Leadership</span>
@@ -473,7 +532,7 @@
                   <span class="tag">Stakeholder Management</span>
                 </div>
               </div>
-              <div class="note">
+              <div class="note" data-i18n="about.note">
                 <span class="label">STRONG BACKGROUND IN</span>
                 Scalable System Design · Performance Optimization · Cloud Cost Optimization · Enterprise Software Delivery
               </div>
@@ -485,13 +544,13 @@
             <div class="win-body">
               <div class="who">
                 <span class="px-ico" data-px="user"></span>
-                <div><b>DUONG NHAT TINH</b><small>CLASS: TEAM LEAD</small></div>
+                <div><b>DUONG NHAT TINH</b><small data-i18n="about.class">CLASS: TEAM LEAD</small></div>
               </div>
-              <div class="stat-row"><span class="k">EXPERIENCE<small>software engineering</small></span><span class="v">5+ YRS</span></div>
-              <div class="stat-row"><span class="k">PARTY SIZE<small>11 Dev + 4 QA</small></span><span class="v">15</span></div>
-              <div class="stat-row"><span class="k">AWS COST<small>$800 → $100 / month</small></span><span class="v">-87%</span></div>
-              <div class="stat-row"><span class="k">PIPELINE SPEED<small>1 hour → 5 minutes</small></span><span class="v">12×</span></div>
-              <div class="stat-row"><span class="k">USERS SERVED<small>400 corporate customers</small></span><span class="v">7,000+</span></div>
+              <div class="stat-row"><span class="k" data-i18n="stat.exp">EXPERIENCE<small>software engineering</small></span><span class="v" data-i18n="stat.expv">5+ YRS</span></div>
+              <div class="stat-row"><span class="k" data-i18n="stat.party">PARTY SIZE<small>11 Dev + 4 QA</small></span><span class="v">15</span></div>
+              <div class="stat-row"><span class="k" data-i18n="stat.aws">AWS COST<small>$800 → $100 / month</small></span><span class="v">-87%</span></div>
+              <div class="stat-row"><span class="k" data-i18n="stat.pipe">PIPELINE SPEED<small>1 hour → 5 minutes</small></span><span class="v">12×</span></div>
+              <div class="stat-row"><span class="k" data-i18n="stat.users">USERS SERVED<small>400 corporate customers</small></span><span class="v">7,000+</span></div>
             </div>
           </div>
         </div>
@@ -501,18 +560,18 @@
     <!-- ============ 02 EXPERIENCE ============ -->
     <section class="sec" id="experience">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">02</span><h2 data-type>QUEST LOG</h2><span class="sec-line"></span><span class="px-ico" data-px="brief"></span></div>
+        <div class="sec-head r"><span class="sec-no">02</span><h2 data-type data-i18n="exp.title">QUEST LOG</h2><span class="sec-line"></span><span class="px-ico" data-px="brief"></span></div>
         <div class="quests">
 
           <article class="win job now r">
-            <div class="win-bar"><span class="lvl"><i>STAGE 05</i>JAN 2024 → PRESENT</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
+            <div class="win-bar"><span class="lvl"><i>STAGE 05</i><span data-i18n="exp.d5">JAN 2024 → PRESENT</span></span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
             <div class="win-body">
-              <h3>Team Lead</h3>
-              <div class="org"><span class="px-ico" data-px="pin"></span>Care Connect Vietnam · Ho Chi Minh City</div>
+              <h3 data-i18n="exp.j5">Team Lead</h3>
+              <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o5">Care Connect Vietnam · Ho Chi Minh City</span></div>
               <div class="job-cols">
                 <div>
-                  <span class="label">&gt; RESPONSIBILITIES</span>
-                  <ul class="px-list">
+                  <span class="label" data-i18n="exp.resp">&gt; RESPONSIBILITIES</span>
+                  <ul class="px-list" data-i18n="exp.l5">
                     <li>Lead team of 15 engineers (11 Dev + 4 QA)</li>
                     <li>Own technical architecture and engineering strategy</li>
                     <li>Design infrastructure &amp; deployment architecture</li>
@@ -522,12 +581,12 @@
                   </ul>
                 </div>
                 <div>
-                  <span class="label">&gt; KEY ACHIEVEMENTS</span>
+                  <span class="label" data-i18n="exp.key">&gt; KEY ACHIEVEMENTS</span>
                   <ul class="px-list wins">
-                    <li><span class="px-ico" data-px="star"></span>Cut processing time from <b>1h to 5min</b> by migrating local data processing to a cloud-based data pipeline</li>
-                    <li><span class="px-ico" data-px="star"></span>Designed systems for <b>400 corporate customers &amp; 7,000+ users</b></li>
-                    <li><span class="px-ico" data-px="star"></span>Optimized system performance &amp; reduced monthly AWS infrastructure cost by <b>over 87% ($800 → $100/month)</b></li>
-                    <li><span class="px-ico" data-px="star"></span>Delivered <b>3 enterprise &amp; 2 internal systems</b></li>
+                    <li><span class="px-ico" data-px="star"></span><span data-i18n="exp.w1">Cut processing time from <b>1h to 5min</b> by migrating local data processing to a cloud-based data pipeline</span></li>
+                    <li><span class="px-ico" data-px="star"></span><span data-i18n="exp.w2">Designed systems for <b>400 corporate customers &amp; 7,000+ users</b></span></li>
+                    <li><span class="px-ico" data-px="star"></span><span data-i18n="exp.w3">Optimized system performance &amp; reduced monthly AWS infrastructure cost by <b>over 87% ($800 → $100/month)</b></span></li>
+                    <li><span class="px-ico" data-px="star"></span><span data-i18n="exp.w4">Delivered <b>3 enterprise &amp; 2 internal systems</b></span></li>
                   </ul>
                 </div>
               </div>
@@ -535,12 +594,12 @@
           </article>
 
           <article class="win job r">
-            <div class="win-bar"><span class="lvl"><i>STAGE 04</i>MAR 2023 → JAN 2024</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
+            <div class="win-bar"><span class="lvl"><i>STAGE 04</i><span data-i18n="exp.d4">MAR 2023 → JAN 2024</span></span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
             <div class="win-body">
-              <h3>Business Design / Solution Designer</h3>
-              <div class="org"><span class="px-ico" data-px="pin"></span>Care Connect Japan · Japan</div>
+              <h3 data-i18n="exp.j4">Business Design / Solution Designer</h3>
+              <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o4">Care Connect Japan · Japan</span></div>
               <span class="label top">&gt; ACHIEVEMENTS</span>
-              <ul class="px-list">
+              <ul class="px-list" data-i18n="exp.l4">
                 <li>Bridged Japanese stakeholders and engineering teams</li>
                 <li>Improved requirement quality</li>
                 <li>Accelerated communication efficiency</li>
@@ -550,12 +609,12 @@
           </article>
 
           <article class="win job r">
-            <div class="win-bar"><span class="lvl"><i>STAGE 03</i>MAR 2020 → MAR 2023</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
+            <div class="win-bar"><span class="lvl"><i>STAGE 03</i><span data-i18n="exp.d3">MAR 2020 → MAR 2023</span></span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
             <div class="win-body">
-              <h3>Senior Full Stack Developer</h3>
-              <div class="org"><span class="px-ico" data-px="pin"></span>Care Connect Vietnam · Ho Chi Minh City</div>
+              <h3 data-i18n="exp.j3">Senior Full Stack Developer</h3>
+              <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o3">Care Connect Vietnam · Ho Chi Minh City</span></div>
               <span class="label top">&gt; ACHIEVEMENTS</span>
-              <ul class="px-list">
+              <ul class="px-list" data-i18n="exp.l3">
                 <li>Led critical business feature development</li>
                 <li>Participated in WinForms to Web migration</li>
                 <li>Improved database performance</li>
@@ -565,12 +624,12 @@
           </article>
 
           <article class="win job r">
-            <div class="win-bar"><span class="lvl"><i>STAGE 02</i>AUG 2019 → MAR 2020</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
+            <div class="win-bar"><span class="lvl"><i>STAGE 02</i><span data-i18n="exp.d2">AUG 2019 → MAR 2020</span></span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
             <div class="win-body">
-              <h3>Full Stack Developer</h3>
-              <div class="org"><span class="px-ico" data-px="pin"></span>FPT Information System · Ho Chi Minh City</div>
+              <h3 data-i18n="exp.j2">Full Stack Developer</h3>
+              <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o2">FPT Information System · Ho Chi Minh City</span></div>
               <span class="label top">&gt; ACHIEVEMENTS</span>
-              <ul class="px-list">
+              <ul class="px-list" data-i18n="exp.l2">
                 <li>Developed enterprise payment modules</li>
                 <li>Supported production deployments</li>
                 <li>Reduced production incidents</li>
@@ -579,12 +638,12 @@
           </article>
 
           <article class="win job r">
-            <div class="win-bar"><span class="lvl"><i>STAGE 01</i>JUN 2017 → JUL 2019</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
+            <div class="win-bar"><span class="lvl"><i>STAGE 01</i><span data-i18n="exp.d1">JUN 2017 → JUL 2019</span></span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
             <div class="win-body">
-              <h3>Frontend Developer</h3>
-              <div class="org"><span class="px-ico" data-px="pin"></span>Freelancer · Macau Customer</div>
+              <h3 data-i18n="exp.j1">Frontend Developer</h3>
+              <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o1">Freelancer · Macau Customer</span></div>
               <span class="label top">&gt; ACHIEVEMENTS</span>
-              <ul class="px-list">
+              <ul class="px-list" data-i18n="exp.l1">
                 <li>Delivered websites and landing pages</li>
                 <li>Built API integrations</li>
                 <li>Developed automation solutions</li>
@@ -599,38 +658,38 @@
     <!-- ============ 03 HIGHLIGHTS ============ -->
     <section class="sec" id="highlights">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">03</span><h2 data-type>KEY ACHIEVEMENTS</h2><span class="sec-line"></span><span class="px-ico" data-px="trophy"></span></div>
+        <div class="sec-head r"><span class="sec-no">03</span><h2 data-type data-i18n="hl.title">KEY ACHIEVEMENTS</h2><span class="sec-line"></span><span class="px-ico" data-px="trophy"></span></div>
         <div class="hl-grid">
           <div class="win hl r">
             <div class="win-bar"><span>cloud.sys</span><span class="ctrl"><span>x</span></span></div>
             <div class="win-body">
               <span class="px-ico" data-px="cloud"></span>
-              <h3>Solution Architecture</h3>
-              <p>Designed cloud-native AWS architectures, led technology stack selection, and designed scalable enterprise systems.</p>
+              <h3 data-i18n="hl.h1">Solution Architecture</h3>
+              <p data-i18n="hl.p1">Designed cloud-native AWS architectures, led technology stack selection, and designed scalable enterprise systems.</p>
             </div>
           </div>
           <div class="win hl r">
             <div class="win-bar"><span>data.db</span><span class="ctrl"><span>x</span></span></div>
             <div class="win-body">
               <span class="px-ico" data-px="db"></span>
-              <h3>Database Architecture</h3>
-              <p>Designed healthcare data models, optimized large-scale databases handling millions of records, and specialized in query performance tuning and execution time optimization.</p>
+              <h3 data-i18n="hl.h2">Database Architecture</h3>
+              <p data-i18n="hl.p2">Designed healthcare data models, optimized large-scale databases handling millions of records, and specialized in query performance tuning and execution time optimization.</p>
             </div>
           </div>
           <div class="win hl r">
             <div class="win-bar"><span>standards.md</span><span class="ctrl"><span>x</span></span></div>
             <div class="win-body">
               <span class="px-ico" data-px="code"></span>
-              <h3>Engineering Standards</h3>
-              <p>Established coding standards, defined review processes, and improved software quality governance.</p>
+              <h3 data-i18n="hl.h3">Engineering Standards</h3>
+              <p data-i18n="hl.p3">Established coding standards, defined review processes, and improved software quality governance.</p>
             </div>
           </div>
           <div class="win hl r">
             <div class="win-bar"><span>uptime.log</span><span class="ctrl"><span>x</span></span></div>
             <div class="win-body">
               <span class="px-ico" data-px="pulse"></span>
-              <h3>Production Excellence</h3>
-              <p>Root-cause analysis leadership, production incident management, and reliability and monitoring strategies.</p>
+              <h3 data-i18n="hl.h4">Production Excellence</h3>
+              <p data-i18n="hl.p4">Root-cause analysis leadership, production incident management, and reliability and monitoring strategies.</p>
             </div>
           </div>
         </div>
@@ -640,7 +699,7 @@
     <!-- ============ 04 SKILLS ============ -->
     <section class="sec" id="skills">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">04</span><h2 data-type>SKILL TREE</h2><span class="sec-line"></span><span class="px-ico" data-px="bolt"></span></div>
+        <div class="sec-head r"><span class="sec-no">04</span><h2 data-type data-i18n="sk.title">SKILL TREE</h2><span class="sec-line"></span><span class="px-ico" data-px="bolt"></span></div>
         <div class="comp-grid">
           <div class="win r">
             <div class="win-bar"><span>leadership.exe</span><span class="ctrl"><span>_</span><span>x</span></span></div>
@@ -672,13 +731,13 @@
         </div>
 
         <div class="win inv r">
-          <div class="win-bar dark"><span>inventory.txt — TECHNICAL SKILLS</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
+          <div class="win-bar dark"><span data-i18n="sk.inv">inventory.txt — TECHNICAL SKILLS</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
           <div class="win-body">
-            <div class="inv-row"><span class="k">LANGUAGES</span><div class="tags"><span class="tag">C#</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span></div></div>
-            <div class="inv-row"><span class="k">BACKEND</span><div class="tags"><span class="tag">.NET Framework</span><span class="tag">.NET Core</span><span class="tag">Node.js</span></div></div>
-            <div class="inv-row"><span class="k">FRONTEND</span><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
-            <div class="inv-row"><span class="k">DATABASE</span><div class="tags"><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">Oracle</span></div></div>
-            <div class="inv-row"><span class="k">CLOUD</span><div class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Infra Design</span><span class="tag">System Design</span><span class="tag">Monitoring</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.lang">LANGUAGES</span><div class="tags"><span class="tag">C#</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.be">BACKEND</span><div class="tags"><span class="tag">.NET Framework</span><span class="tag">.NET Core</span><span class="tag">Node.js</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.fe">FRONTEND</span><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.db">DATABASE</span><div class="tags"><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">Oracle</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.cloud">CLOUD</span><div class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Infra Design</span><span class="tag">System Design</span><span class="tag">Monitoring</span></div></div>
           </div>
         </div>
       </div>
@@ -687,27 +746,27 @@
     <!-- ============ 05 CREDENTIALS ============ -->
     <section class="sec" id="credentials">
       <div class="wrap">
-        <div class="sec-head r"><span class="sec-no">05</span><h2 data-type>BADGES &amp; ITEMS</h2><span class="sec-line"></span><span class="px-ico" data-px="badge"></span></div>
+        <div class="sec-head r"><span class="sec-no">05</span><h2 data-type data-i18n="cr.title">BADGES &amp; ITEMS</h2><span class="sec-line"></span><span class="px-ico" data-px="badge"></span></div>
         <div class="cred-grid">
           <div class="win r">
             <div class="win-bar"><span>certifications</span><span class="ctrl"><span>x</span></span></div>
             <div class="win-body">
-              <div class="cred"><span class="px-ico" data-px="badge"></span><div><b>AWS Certified Solutions Architect</b><span>Associate</span></div></div>
-              <div class="cred"><span class="px-ico" data-px="badge"></span><div><b>AWS Certified Cloud Practitioner</b></div></div>
+              <div class="cred"><span class="px-ico" data-px="badge"></span><div data-i18n="cr.saa"><b>AWS Certified Solutions Architect</b><span>Associate</span></div></div>
+              <div class="cred"><span class="px-ico" data-px="badge"></span><div data-i18n="cr.ccp"><b>AWS Certified Cloud Practitioner</b></div></div>
             </div>
           </div>
           <div class="win r">
             <div class="win-bar"><span>education</span><span class="ctrl"><span>x</span></span></div>
             <div class="win-body">
-              <div class="cred"><span class="px-ico" data-px="cap"></span><div><b>HUTECH</b><span>Ho Chi Minh City University of Technology<br>BSc Information Technology<br>Major: Information Systems</span></div></div>
+              <div class="cred"><span class="px-ico" data-px="cap"></span><div data-i18n="cr.edu"><b>HUTECH</b><span>Ho Chi Minh City University of Technology<br>BSc Information Technology<br>Major: Information Systems</span></div></div>
             </div>
           </div>
           <div class="win r">
             <div class="win-bar"><span>languages</span><span class="ctrl"><span>x</span></span></div>
             <div class="win-body">
-              <div class="lang"><div><b>Vietnamese</b><small>Native</small></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-              <div class="lang"><div><b>English</b><small>Intermediate</small></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
-              <div class="lang"><div><b>Japanese</b><small>N3 Level</small></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+              <div class="lang"><div data-i18n="cr.vi"><b>Vietnamese</b><small>Native</small></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+              <div class="lang"><div data-i18n="cr.en"><b>English</b><small>Intermediate</small></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+              <div class="lang"><div data-i18n="cr.ja"><b>Japanese</b><small>N3 Level</small></div><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
             </div>
           </div>
         </div>
@@ -720,20 +779,151 @@
         <div class="win contact r">
           <div class="win-bar dark"><span>contact.exe</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
           <div class="win-body">
-            <h2>LET'S BUILD SOMETHING<br>TOGETHER</h2>
-            <p>Have a project or a role in mind? Send me a message.</p>
+            <h2 data-i18n="ct.title">LET'S BUILD SOMETHING<br>TOGETHER</h2>
+            <p data-i18n="ct.p">Have a project or a role in mind? Send me a message.</p>
             <div class="cta">
               <a class="btn" href="mailto:duongnhattinh95@gmail.com"><span class="px-ico" data-px="mail"></span>duongnhattinh95@gmail.com</a>
               <a class="btn alt" href="tel:+84919837096"><span class="px-ico" data-px="phone"></span>0919 837 096</a>            </div>
-            <div class="bye"><span class="px-ico" data-px="heart"></span>THANKS FOR VISITING!<span class="px-ico" data-px="heart"></span></div>
+            <div class="bye"><span class="px-ico" data-px="heart"></span><span data-i18n="ct.bye">THANKS FOR VISITING!</span><span class="px-ico" data-px="heart"></span></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span class="yr"></span> DUONG NHAT TINH · MADE WITH PIXELS IN HO CHI MINH CITY</footer>
+  <footer>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <span class="ls-label">LANG</span>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false">JA</button>
+    </div>
+    <p>© <span class="yr"></span> DUONG NHAT TINH · <span data-i18n="ft.made">MADE WITH PIXELS IN HO CHI MINH CITY</span></p>
+  </footer>
 
+  <!-- back to top: a pixel block that pops a coin when bumped -->
+  <div class="to-top">
+    <button type="button" id="toTop" class="block" aria-label="Back to top" data-i18n-aria="top.aria"><span class="px-ico" data-px="up"></span></button>
+  </div>
+
+  <script>
+  /* ============ EN / JA: English is the markup; Japanese lives here. Runs before the page script so the
+     typewriter titles and the marquee pick up the chosen language on load. ============ */
+  (() => {
+    const JA = {
+      'nav.about': 'プロフィール', 'nav.quests': '経歴', 'nav.wins': '実績', 'nav.skills': 'スキル',
+      'nav.creds': '資格', 'nav.contact': '連絡先', 'nav.menu': 'メニュー',
+      'boot.skip': 'クリックでスキップ',
+      'hero.lead': 'ソフトウェア開発歴5年以上。4年以上にわたり部門横断チームを率い、日本のお客様向けにエンタープライズ品質のソリューションを提供しています。',
+      'hero.loc': 'ベトナム・ホーチミン市',
+      'hero.contact': 'お問い合わせ', 'hero.quests': '経歴を見る',
+      'hero.hint': '[ ホバーで素顔を表示 ]', 'hero.scroll': '&#9660; スクロールしてスタート &#9660;',
+      'marquee.now': 'プレイ中',
+      'marquee.run': 'チームリーダー @ CARE CONNECT VIETNAM &nbsp;&#10022;&nbsp; 15名のチーム（開発11名＋QA4名） &nbsp;&#10022;&nbsp; AWSコスト87%削減 &nbsp;&#10022;&nbsp; データ処理 1時間 &rarr; 5分 &nbsp;&#10022;&nbsp; 法人顧客400社 &nbsp;&#10022;&nbsp; AWS認定ソリューションアーキテクト &nbsp;&#10022;&nbsp; 日本語能力 N3 &nbsp;&#10022;&nbsp;&nbsp;',
+      'about.title': '自己紹介',
+      'about.p1': 'ソフトウェア開発で<strong>5年以上の経験</strong>を持つチームリーダー。<strong>4年以上にわたり部門横断の開発チームを率い</strong>、日本のお客様向けにエンタープライズ品質のソリューションを提供してきました。',
+      'about.p2': '現在は<strong>15名（開発者11名・QA/テスター4名）</strong>のチームを率いています。',
+      'about.resp': '&gt; 担当領域',
+      'about.note': '<span class="label">得意分野</span>スケーラブルなシステム設計 · パフォーマンス最適化 · クラウドコスト最適化 · エンタープライズシステム開発',
+      'about.class': 'クラス: チームリーダー',
+      'stat.exp': '経験年数<small>ソフトウェア開発</small>', 'stat.expv': '5年以上',
+      'stat.party': 'パーティー<small>開発11名＋QA4名</small>',
+      'stat.aws': 'AWSコスト<small>月額 $800 → $100</small>',
+      'stat.pipe': '処理速度<small>1時間 → 5分</small>',
+      'stat.users': '利用ユーザー<small>法人顧客400社</small>',
+      'exp.title': '経歴',
+      'exp.d5': '2024年1月 → 現在', 'exp.d4': '2023年3月 → 2024年1月', 'exp.d3': '2020年3月 → 2023年3月',
+      'exp.d2': '2019年8月 → 2020年3月', 'exp.d1': '2017年6月 → 2019年7月',
+      'exp.j5': 'チームリーダー', 'exp.o5': 'Care Connect Vietnam · ホーチミン市',
+      'exp.resp': '&gt; 担当業務', 'exp.key': '&gt; 主な実績',
+      'exp.l5': '<li>15名のエンジニアチーム（開発11名＋QA4名）を統括</li><li>技術アーキテクチャと開発戦略に責任を持つ</li><li>インフラおよびデプロイ構成の設計</li><li>アーキテクチャレビュー・コードレビューの実施</li><li>日本のステークホルダーと直接連携</li><li>エンジニアの育成・メンタリング</li>',
+      'exp.w1': 'ローカルのデータ処理をクラウドのデータパイプラインへ移行し、処理時間を<b>1時間から5分</b>に短縮',
+      'exp.w2': '<b>法人顧客400社・ユーザー7,000名以上</b>向けのシステムを設計',
+      'exp.w3': 'システム性能を最適化し、AWSインフラの月額コストを<b>87%以上削減（$800 → $100/月）</b>',
+      'exp.w4': '<b>エンタープライズシステム3件・社内システム2件</b>をリリース',
+      'exp.j4': 'ビジネス設計 / ソリューションデザイナー', 'exp.o4': 'Care Connect Japan · 日本',
+      'exp.l4': '<li>日本のステークホルダーと開発チームの橋渡し</li><li>要件定義の品質を向上</li><li>コミュニケーションを効率化</li><li>開発の手戻りを削減</li>',
+      'exp.j3': 'シニアフルスタック開発者', 'exp.o3': 'Care Connect Vietnam · ホーチミン市',
+      'exp.l3': '<li>重要な業務機能の開発を主導</li><li>WinFormsからWebへの移行に参画</li><li>データベースのパフォーマンスを改善</li><li>レガシーシステムのモダナイズ</li>',
+      'exp.j2': 'フルスタック開発者', 'exp.o2': 'FPT Information System · ホーチミン市',
+      'exp.l2': '<li>企業向け決済モジュールの開発</li><li>本番リリースの支援</li><li>本番障害の削減</li>',
+      'exp.j1': 'フロントエンド開発者', 'exp.o1': 'フリーランス · マカオのクライアント',
+      'exp.l1': '<li>Webサイト・ランディングページの制作</li><li>API連携の構築</li><li>業務自動化ツールの開発</li>',
+      'hl.title': '主な実績',
+      'hl.h1': 'ソリューションアーキテクチャ', 'hl.p1': 'AWSでのクラウドネイティブなアーキテクチャ設計、技術スタック選定の主導、スケーラブルなエンタープライズシステムの設計。',
+      'hl.h2': 'データベースアーキテクチャ', 'hl.p2': 'ヘルスケア領域のデータモデル設計、数百万件規模のデータベース最適化。クエリ性能チューニングと実行時間の短縮を得意とする。',
+      'hl.h3': '開発標準', 'hl.p3': 'コーディング規約の策定、レビュープロセスの定義、ソフトウェア品質ガバナンスの向上。',
+      'hl.h4': '本番運用', 'hl.p4': '根本原因分析の主導、本番障害対応、信頼性向上と監視の戦略づくり。',
+      'sk.title': 'スキルツリー', 'sk.inv': 'inventory.txt — 技術スキル',
+      'sk.lang': '言語', 'sk.be': 'バックエンド', 'sk.fe': 'フロントエンド', 'sk.db': 'データベース', 'sk.cloud': 'クラウド',
+      'cr.title': '資格・アイテム',
+      'cr.saa': '<b>AWS認定 ソリューションアーキテクト</b><span>アソシエイト</span>',
+      'cr.ccp': '<b>AWS認定 クラウドプラクティショナー</b>',
+      'cr.edu': '<b>HUTECH</b><span>ホーチミン市工科大学<br>情報技術学士<br>専攻：情報システム</span>',
+      'cr.vi': '<b>ベトナム語</b><small>ネイティブ</small>',
+      'cr.en': '<b>英語</b><small>中級</small>',
+      'cr.ja': '<b>日本語</b><small>JLPT N3</small>',
+      'ct.title': '一緒に<br>つくりましょう',
+      'ct.p': 'プロジェクトや採用のご相談など、お気軽にメッセージをお送りください。',
+      'ct.bye': 'ご覧いただきありがとうございます！',
+      'ft.made': 'ホーチミン市にてピクセルで制作',
+      'top.aria': 'ページの先頭へ'
+    };
+    // tags are matched by their English text (several appear in more than one place)
+    const TAGS = {
+      'TEAM LEAD': 'チームリーダー', 'SOLUTION ARCHITECT': 'ソリューションアーキテクト', 'FULL STACK ENGINEER': 'フルスタックエンジニア',
+      'Solution Architecture': 'ソリューションアーキテクチャ', 'Team Leadership': 'チームリーダーシップ',
+      'Requirement Analysis': '要件分析', 'Database Design': 'データベース設計', 'UI/UX Design': 'UI/UXデザイン',
+      'Infrastructure Planning': 'インフラ設計', 'Technical Governance': '技術ガバナンス', 'Quality Assurance': '品質保証',
+      'Stakeholder Management': 'ステークホルダー管理', 'Technical Leadership': '技術リーダーシップ',
+      'Engineering Team Management': '開発チームマネジメント', 'Agile Project Delivery': 'アジャイル開発の推進',
+      'Technical Mentoring': '技術メンタリング', 'Resource Planning': 'リソース計画',
+      'Software Quality Governance': 'ソフトウェア品質ガバナンス', 'Risk Management': 'リスク管理',
+      'System Architecture': 'システムアーキテクチャ', 'Cloud Architecture': 'クラウドアーキテクチャ',
+      'Scalability Planning': 'スケーラビリティ設計', 'System Integration Design': 'システム連携設計',
+      'Performance Engineering': 'パフォーマンスエンジニアリング', 'AWS & GCP Services': 'AWS・GCPサービス',
+      'Infra Design': 'インフラ設計', 'System Design': 'システム設計', 'Monitoring': '監視'
+    };
+    const META = {
+      en: { title: document.title, hint: document.getElementById('screen')?.title },
+      ja: { title: 'Duong Nhat Tinh — チームリーダー | ソリューションアーキテクト', hint: 'ホバー（タップ）で元の写真を表示' }
+    };
+    const nodes = [...document.querySelectorAll('[data-i18n]')];
+    const tags = [...document.querySelectorAll('.tag')];
+    const EN = new Map(nodes.map(el => [el, el.innerHTML]));      // English straight from the markup
+    tags.forEach(el => el.dataset.en = el.textContent.trim());
+    const arias = [...document.querySelectorAll('[data-i18n-aria]')];
+    arias.forEach(el => el.dataset.en = el.getAttribute('aria-label'));
+
+    function setLang(lang) {
+      const ja = lang === 'ja';
+      document.documentElement.lang = lang;
+      nodes.forEach(el => {
+        const html = ja ? (JA[el.dataset.i18n] ?? EN.get(el)) : EN.get(el);
+        if (el.hasAttribute('data-type')) {                          // typewriter titles
+          const tmp = document.createElement('span'); tmp.innerHTML = html;
+          el.dataset.full = tmp.textContent; el.setAttribute('aria-label', tmp.textContent);
+          if (el.textContent) el.textContent = tmp.textContent;      // already typed: swap in place
+        } else if (el.id === 'run' && el.dataset.looped) {
+          el.innerHTML = html + html;                                 // marquee runs two copies
+        } else el.innerHTML = html;
+      });
+      tags.forEach(el => el.textContent = ja ? (TAGS[el.dataset.en] ?? el.dataset.en) : el.dataset.en);
+      arias.forEach(el => el.setAttribute('aria-label', ja ? (JA[el.dataset.i18nAria] ?? el.dataset.en) : el.dataset.en));
+      document.title = META[lang].title;
+      const screen = document.getElementById('screen'); if (screen) screen.title = META[lang].hint;
+      document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    window.setLang = setLang;
+
+    let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+    // first visit: Japanese only when it is the browser's preferred language
+    const initial = saved || (/^ja\b/i.test((navigator.languages || [])[0] || navigator.language || '') ? 'ja' : 'en');
+    if (initial === 'ja') setLang('ja');
+    else document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === 'en')));
+    document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  })();
+  </script>
   <script>
   (() => {
     /* ---------- 8-bit icon sprites: k=ink b=blue l=light w=white ---------- */
@@ -754,9 +944,11 @@
       pin:      ['..kkkk..','.kllllk.','kllkkllk','kllkkllk','kllllllk','.kllllk.','..kllk..','...kk...'],
       star:     ['...k...','..kbk..','kkkbkkk','.kbbbk.','.kbkbk.','.k...k.'],
       heart:    ['.kk...kk.','kbbk.kbbk','kbbbkbbbk','kbbbbbbbk','.kbbbbbk.','..kbbbk..','...kbk...','....k....'],
-      spark:    ['...k...','...k...','..kbk..','kkbbbkk','..kbk..','...k...','...k...']
+      spark:    ['...k...','...k...','..kbk..','kkbbbkk','..kbk..','...k...','...k...'],
+      up:       ['....w....','...www...','..wwwww..','.wwwwwww.','wwwwwwwww','...www...','...www...','...www...'],
+      coin:     ['..kkkk..','.kyyyyk.','kygyyyok','kgyggyok','kgyggyok','kgyggyok','kgyggyok','kyyyyyok','.kyoook.','..kkkk..']
     };
-    const CLS = { k: 'pk', b: 'pb', l: 'pl', w: 'pw' };
+    const CLS = { k: 'pk', b: 'pb', l: 'pl', w: 'pw', y: 'py', g: 'pg', o: 'po' };
     function sprite(rows) {
       const w = Math.max(...rows.map(r => r.length)), h = rows.length;
       let rects = '';
@@ -777,8 +969,33 @@
     });
     document.querySelectorAll('.yr').forEach(el => el.textContent = new Date().getFullYear());
 
+    /* ---------- back-to-top block: bump it, a coin pops out, then the page scrolls home ---------- */
+    const toTop = document.getElementById('toTop'), toTopWrap = toTop.parentElement;
+    const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coinSvg = sprite(SPRITES.coin);
+    toTop.addEventListener('click', () => {
+      if (motionOK) {
+        toTop.classList.remove('bump'); void toTop.offsetWidth; toTop.classList.add('bump');
+        const coin = document.createElement('span');
+        coin.className = 'coin'; coin.innerHTML = `<i>${coinSvg}</i>`;
+        coin.style.setProperty('--dx', (Math.random() * 10 - 5).toFixed(1) + 'px');   // stacked clicks fan out a little
+        const score = document.createElement('span');
+        score.className = 'score'; score.textContent = '+100';
+        toTopWrap.append(coin, score);
+        coin.addEventListener('animationend', e => { if (e.target === coin) coin.remove(); });
+        score.addEventListener('animationend', () => score.remove());
+        // stay on screen until the coin and score are done, even once the page is back at the top
+        toTopWrap.classList.add('busy');
+        clearTimeout(toTop.busyTimer);
+        toTop.busyTimer = setTimeout(() => toTopWrap.classList.remove('busy'), 1250);
+      }
+      setTimeout(() => scrollTo({ top: 0, behavior: motionOK ? 'smooth' : 'auto' }), motionOK ? 140 : 0);
+    });
+    const toggleTop = () => toTopWrap.classList.toggle('show', scrollY > 480);
+    addEventListener('scroll', toggleTop, { passive: true }); toggleTop();
+
     /* ---------- marquee: duplicate content for seamless loop ---------- */
-    const run = document.getElementById('run'); run.innerHTML += run.innerHTML;
+    const run = document.getElementById('run'); run.innerHTML += run.innerHTML; run.dataset.looped = '1';
 
     /* Pixel portrait is a pre-rendered 60x60 PNG (5-tone blue, ordered dithering): same look on file:// and on a host.
        Hover reveals the original photo on desktop; tap toggles it on touch screens. */
@@ -871,6 +1088,108 @@
     function finishBoot() { if (booted) return; booted = true; boot.classList.add('done'); startReveal(); }
     if (reduce) { boot.remove(); startReveal(); }
     else { boot.addEventListener('click', finishBoot); setTimeout(finishBoot, 1300); }
+  })();
+
+  /* ============ PIXEL SAKURA: petals drifting down in layers of depth, brushed aside by the cursor ============ */
+  (() => {
+    const canvas = document.getElementById('sakura');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    const PX = 3;                                   // one petal pixel = 3 CSS px (same as the page's --px)
+    const COLORS = { x: '#e3819f', o: '#f5b3c6', '@': '#fde6ee' };   // outline / petal / highlight
+    // far -> near: tiny specks to full notched petals
+    const SPRITES = [
+      ['xo'],
+      ['.o', 'ox'],
+      ['.ox', 'o@o', 'xo.'],
+      ['..x.x', '.oo@x', 'o@@o.', 'xoo..'],
+      ['....x.x', '..oo@ox', '.o@@oox', 'oo@oo..', 'xxo....']
+    ];
+    const WEIGHTS = [0.2, 0.25, 0.25, 0.18, 0.12];   // more far petals than near ones
+    const FALL    = [5, 7, 9.5, 12.5, 16];           // grid cells per second
+    const LIGHT   = [0.55, 0.7, 0.82, 0.92, 1];      // far petals fade into the paper
+    const AREA_PER_PETAL = 26000;                    // CSS px^2 per petal: a light, calm density
+    const WIND = 0.35, INTRO = 1.4;
+
+    // every sprite in 8 orientations (4 rotations x mirror) so petals tumble as they fall
+    const frames = SPRITES.map(rows => {
+      const out = [];
+      for (let m = 0; m < 2; m++) for (let r = 0; r < 4; r++) {
+        let grid = rows.map(l => [...l]);
+        if (m) grid = grid.map(l => l.slice().reverse());
+        for (let k = 0; k < r; k++) grid = grid[0].map((_, x) => grid.map(l => l[x]).reverse());
+        const c = document.createElement('canvas');
+        c.width = grid[0].length; c.height = grid.length;
+        const g = c.getContext('2d');
+        grid.forEach((l, y) => l.forEach((ch, x) => { if (COLORS[ch]) { g.fillStyle = COLORS[ch]; g.fillRect(x, y, 1, 1); } }));
+        out.push(c);
+      }
+      return out;
+    });
+
+    let W = 0, H = 0, petals = [];
+    const pickLevel = () => { let r = Math.random(); for (let i = 0; i < WEIGHTS.length; i++) if ((r -= WEIGHTS[i]) < 0) return i; return 0; };
+    const spawn = (p, anywhere) => {
+      p.level = pickLevel();
+      p.x = Math.random() * (W + W * 0.2) - W * 0.2;  // start a bit left: the wind carries them right
+      p.y = anywhere ? Math.random() * H : -8 - Math.random() * 20;
+      p.vy = FALL[p.level] * (0.8 + Math.random() * 0.4);
+      p.sway = 0.6 + Math.random() * 1.2; p.swayF = 0.6 + Math.random() * 0.9; p.phase = Math.random() * 6.28;
+      p.frame = (Math.random() * 8) | 0; p.spin = 0.25 + Math.random() * 0.6; p.spinT = Math.random();
+      p.pushX = 0; p.pushY = 0;
+      return p;
+    };
+    function resize() {
+      const cw = document.documentElement.clientWidth, ch = window.innerHeight;
+      W = Math.ceil(cw / PX); H = Math.ceil(ch / PX);
+      canvas.width = W; canvas.height = H;
+      canvas.style.width = W * PX + 'px'; canvas.style.height = H * PX + 'px';
+      const n = Math.max(14, Math.min(70, Math.round(cw * ch / AREA_PER_PETAL)));
+      while (petals.length < n) petals.push(spawn({}, true));
+      petals.length = n;
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    // the cursor brushes nearby petals aside
+    const mouse = { x: -1e4, y: -1e4, vx: 0, vy: 0 };
+    addEventListener('pointermove', e => {
+      const x = e.clientX / PX, y = e.clientY / PX;
+      const fresh = mouse.x < -1000;                // first move after entering: no velocity yet
+      mouse.vx = fresh ? 0 : x - mouse.x; mouse.vy = fresh ? 0 : y - mouse.y; mouse.x = x; mouse.y = y;
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -1e4; });
+
+    let last = performance.now(), t0 = last;
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const t = (now - t0) / 1000;
+      const decay = Math.pow(0.04, dt);
+      ctx.clearRect(0, 0, W, H);
+      const intro = Math.min(1, t / INTRO);
+      for (const p of petals) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy, R = 16;
+        if (d2 < R * R) {
+          const d = Math.sqrt(d2) || 1, f = (1 - d / R) * (0.6 + p.level * 0.25);
+          p.pushX += (dx / d) * f * 40 * dt * 4 + mouse.vx * f * 0.6;
+          p.pushY += (dy / d) * f * 30 * dt * 4 + mouse.vy * f * 0.3;
+        }
+        p.pushX *= decay; p.pushY *= decay;
+        const swayV = Math.sin(t * p.swayF + p.phase) * p.sway * (1 + p.level * 0.4);
+        p.x += (WIND * p.vy * 0.5 + swayV + p.pushX) * dt;
+        p.y += (p.vy + p.pushY) * dt;
+        p.spinT += dt * p.spin;
+        if (p.spinT >= 1) { p.spinT -= 1; p.frame = (p.frame + (Math.random() < 0.8 ? 1 : 4)) % 8; }
+        const img = frames[p.level][p.frame];
+        if (p.y > H + 4) spawn(p, false);
+        if (p.x > W + 8) p.x -= W + 16; else if (p.x < -16) p.x += W + 16;
+        ctx.globalAlpha = LIGHT[p.level] * intro;
+        ctx.drawImage(img, Math.round(p.x), Math.round(p.y));
+      }
+      mouse.vx *= 0.5; mouse.vy *= 0.5;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   })();
   </script>
 </body>
