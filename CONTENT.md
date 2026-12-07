@@ -282,4 +282,5 @@ THANKS FOR VISITING!
 Newest first. One entry per commit that changes site content.
 Format: `YYYY-MM-DD · <commit subject>` followed by what changed in the content.
 
+- **2026-12-07 · Add squash-and-spring letter hover to nav links** — No text change. Navigation labels now animate letter by letter on hover or keyboard focus.
 - **2026-12-04 · Add CONTENT.md** — Initial extraction of all English content from `index.html` (state as of commit `64200f6`).
