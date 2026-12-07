@@ -70,6 +70,20 @@
     .nav ul a.active .pk { fill: var(--paper); }   /* keep the icon outline visible on the ink pill */
     .nav ul a:hover { border-color: var(--ink); }
     .nav ul a.active { background: var(--ink); color: var(--paper); }
+    /* Hover: each letter squashes and springs back in a wave while flashing an accent colour.
+       JS splits the label into .ch spans for the length of one run (see "nav letters"). */
+    .nav ul a { --flash: var(--blue); }
+    .nav ul a.active { --flash: var(--blue-l); }
+    .nav ul a .ch { display: inline-block; white-space: pre; transform-origin: 0 100%;
+      animation: chSquash .7s calc(var(--i) * 17ms) both, chFlash .7s calc(var(--i) * 17ms) both; }
+    @keyframes chSquash {
+      0%   { transform: none; animation-timing-function: cubic-bezier(.55, .085, .68, .53); }
+      20%  { transform: rotate(20deg) scaleY(.25);
+             animation-timing-function: cubic-bezier(.3, 1.7, .5, 1);   /* fallback where linear() is unknown */
+             animation-timing-function: linear(0, 0.1721 2%, 0.3869 4%, 0.7205 7%, 1 10%, 1.2227 14%, 1.2747 17.25%, 1.2731 18%, 1.1533 24%, 1 30%, 0.9314 37%, 0.9313 37.25%, 0.9688 45%, 1.0084 52%, 1.0172 57.25%, 1.0156 60%, 1 70%, 0.9957 77.25%, 0.9961 80%, 1 90%, 1.0011 97.25%, 1); }
+      100% { transform: none; }
+    }
+    @keyframes chFlash { 0%, 15%, 50%, 100% { color: inherit; } 25%, 40% { color: var(--flash); } }
     .menu-btn { display: none; font-family: var(--label); font-size: 12px; background: var(--white); border: 2px solid var(--ink); padding: 6px 10px; cursor: pointer; color: var(--ink); }
     .exp { display: flex; align-items: center; gap: 10px; height: 22px; padding: 0 4vw; background: var(--ink); color: var(--paper); font-family: var(--label); font-size: 10px; }
     .exp-track { flex: 1; height: 10px; border: 2px solid var(--paper); padding: 1px; }
@@ -1358,6 +1372,35 @@
       if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
     }), { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section[id], .sea section[id]').forEach(s => spy.observe(s));
+
+    /* ---------- nav letters: squash-and-spring wave on hover / keyboard focus ----------
+       The label is split into letters only while one run plays, then put back as plain text,
+       so the language switch (which rewrites the label) never meets stale spans. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+      const seg = 'Segmenter' in Intl ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+      const letters = t => seg ? [...seg.segment(t)].map(x => x.segment) : Array.from(t);
+      const run = link => {
+        const label = link.querySelector('[data-i18n]');
+        if (!label || label.querySelector('.ch')) return;            // one run at a time
+        const text = label.textContent, chars = letters(text);
+        link.setAttribute('aria-label', text);                        // keep the name whole while it is split
+        label.textContent = '';
+        chars.forEach((c, i) => {
+          const sp = document.createElement('span');
+          sp.className = 'ch'; sp.textContent = c; sp.style.setProperty('--i', i); sp.setAttribute('aria-hidden', 'true');
+          label.appendChild(sp);
+        });
+        setTimeout(() => {
+          if (label.querySelector('.ch')) label.textContent = label.textContent;   // back to plain text (unless the language changed it)
+          link.removeAttribute('aria-label');
+        }, 700 + chars.length * 17 + 60);
+      };
+      links.forEach(l => {
+        l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && canHover.matches) run(l); });
+        l.addEventListener('focus', () => { if (l.matches(':focus-visible')) run(l); });
+      });
+    }
 
     /* ---------- EXP bar = scroll progress, in 20 chunky steps ---------- */
     const fill = document.querySelector('.exp-fill'), pct = document.getElementById('expPct'), hint = document.querySelector('.scroll-hint');
