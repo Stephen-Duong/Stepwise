@@ -29,7 +29,7 @@ About · Quests · Missions · Wins · Skills · Creds · Contact
 - **Roles:** TEAM LEAD · SOLUTION ARCHITECT · FULL STACK ENGINEER
 - **Lead:** 9+ years in software engineering, including 5+ years leading cross-functional teams that deliver enterprise-grade solutions for Japanese customers.
 - **Email:** duongnhattinh95@gmail.com
-- **Phone:** 0919 837 096 (+84919837096)
+- **Phone:** +84 919 837 096
 - **Location:** Ho Chi Minh City, Vietnam
 - **LinkedIn:** link in the contact row *(placeholder, no URL yet, click does nothing)*
 - **Buttons:** CONTACT ME · VIEW QUESTS · DOWNLOAD CV (PDF) *(placeholder, no file linked yet, click does nothing)*
@@ -41,7 +41,7 @@ About · Quests · Missions · Wins · Skills · Creds · Contact
 
 ### Marquee — *NOW PLAYING*
 
-TEAM LEAD @ CARE CONNECT VIETNAM ✦ TEAM OF 15 (11 DEV + 4 QA) ✦ CARE PLATFORM AWS COST -87% ✦ DATA PIPELINE 1H → 5MIN ✦ 400 CORPORATE CUSTOMERS ✦ AWS CERTIFIED SOLUTIONS ARCHITECT ✦ JAPANESE N3
+TEAM LEAD @ CARE CONNECT VIETNAM ✦ TEAM OF 15 (11 DEV + 4 QA) ✦ CARE PLATFORM AWS COST -87% ✦ DATA PIPELINE 1H → 5MIN ✦ 400 CORPORATE CUSTOMERS ✦ AWS CERTIFIED SOLUTIONS ARCHITECT (ASSOCIATE) ✦ JAPANESE N3
 
 ---
 
@@ -94,7 +94,7 @@ Key achievements:
 - Delivered **3 enterprise & 2 internal systems**
 
 ### Stage 04 — Business Design / Solution Designer
-**Care Connect Japan · Japan** · Mar 2023 → Jan 2024
+**Care Connect Japan · Japan (full-time employee, 10 months)** · Mar 2023 → Jan 2024
 
 Achievements:
 - Bridged Japanese stakeholders and engineering teams
@@ -141,7 +141,7 @@ Role: MY ROLE: led from 0 → go-live, still leading monthly releases
 
 Results:
 - **-87%** — monthly cloud cost · $800 → $100
-- **150k → 500k+** — client's device target → designed capacity
+- **150k → 500k** — device capacity built → target
 
 Challenge (*Boss*):
 Care staff in Japanese nursing homes needed residents' health information and daily schedules to show up on every device as soon as they change. The old setup was costly to run and could not keep up as more facilities joined. The platform reaches only a small share of the Japan side's customers so far, so it has to be ready to grow.
@@ -150,7 +150,7 @@ Approach (*Strategy*):
 - Worked with the Japanese client to turn "real-time" into clear, measurable goals: how fast updates must arrive, how many facilities to support, and the budget limit.
 - Had the team compare three technical options, then chose the one with the best balance of delivery time and running cost.
 - Agreed a design where only facilities that are in use receive updates, so idle facilities cost nothing.
-- Planned the rollout in stages and held design reviews so the platform can grow to 500k+ devices without being rebuilt.
+- Planned the rollout in stages and held design reviews: the architecture is built for 150k devices, with 500k as the target.
 - Still in active development: new features are planned with the client and released every month.
 
 Tags: Requirement Analysis · Stakeholder Management · Cost Optimization · Scalability Planning · Release Planning
@@ -162,7 +162,7 @@ How it works (*how-it-works.map*):
    ▼ a short "new data" signal to each facility
 3. **Live connection** — knows which facilities are online
    ▼ devices pull the latest data
-4. **Staff devices · target 150k** — designed for 500k+
+4. **Staff devices · built for 150k** — target 500k
 
 ### M-02 — Moving data processing to the cloud
 *Operations · Data* · Status: **Clear**
@@ -236,7 +236,7 @@ Tags: Team Building · Roadmap Planning · Agile Project Delivery
 
 **Architecture:** Solution Architecture · System Architecture · Database Design · Cloud Architecture · UI/UX Design · Scalability Planning · System Integration Design · Performance Engineering
 
-**Expertise:** C# · .NET Framework · .NET Core · Node.js · TypeScript · JavaScript · SQL Server · MySQL · Oracle · AWS & GCP Services · Realtime Database · Google Workspace
+**Expertise:** C# · .NET Framework · .NET Core · Node.js · TypeScript · JavaScript · SQL Server · MySQL · Oracle · AWS & GCP Services · Firebase Realtime Database · Google Workspace
 *(highlighted: C#, .NET Framework, .NET Core, AWS & GCP Services)*
 
 ### Technical skills — *inventory.txt*
@@ -278,7 +278,7 @@ Tags: Team Building · Roadmap Planning · Agile Project Delivery
 Have a project or a role in mind? Send me a message.
 
 - duongnhattinh95@gmail.com
-- 0919 837 096
+- +84 919 837 096
 - LinkedIn *(placeholder, no URL yet)*
 - DOWNLOAD CV (PDF) *(placeholder, no file linked yet)*
 
@@ -301,6 +301,7 @@ THANKS FOR VISITING!
 Newest first. One entry per commit that changes site content.
 Format: `YYYY-MM-DD · <commit subject>` followed by what changed in the content.
 
+- **2026-12-08 · Correct M-01 scale and revise Japanese copy, phone and certificate level** — English: the phone number is shown in international form (+84 919 837 096), the ticker reads "AWS CERTIFIED SOLUTIONS ARCHITECT (ASSOCIATE)", and the expertise chip "Realtime Database" is now "Firebase Realtime Database". Stage 04's location line reads "Care Connect Japan · Japan (full-time employee, 10 months)". Japanese only (not tracked in this file): wording fixed after a native-style review, job titles unified to エンジニア, the mission labels read 課題 / 取り組み / 担当フェーズ instead of the game terms, and Stage 04 notes the 10 months worked in Japan as a full-time employee. M-01 had the two figures the wrong way round. The result tile now reads "150k → 500k · device capacity built → target" (was "150k → 500k+ · client's device target → designed capacity"), the rollout bullet says the architecture is built for 150k devices with 500k as the target (was "can grow to 500k+ devices without being rebuilt"), and the last flow node reads "Staff devices · built for 150k · target 500k".
 - **2026-12-08 · Update ownership, timeline, M-01 figures and CV / LinkedIn placeholders** — About and Stage 05 now state full project authority since 2024 (planning, task allocation, delivery) and main ownership of the output of most of the company's web products. Leading time reads "5+ years" as part of the 9+ years (was "4+ years"), and Stage 03 gains "Sub-lead from late 2021". The nine "Responsible for" items are split into two groups, "Delivery & people" and "Technical design" (same items). New DOWNLOAD CV (PDF) button and LinkedIn link in the hero and the Contact section; both are placeholders with no target yet, so a click does nothing. Experience is now "9+ years" (hero, About, stat sheet; was 5+). Dates: FPT is Sep 2018 → Feb 2020, Freelancer is Jun 2017 → Jul 2018. Education shows "Graduated 2017". The -87% AWS cost is labelled as the M-01 care platform in the marquee, stat sheet and Stage 05 achievement. M-01: 150k is the client's device target (not today's count) with 500k+ as designed capacity; the challenge now notes that the platform reaches only a small share of the Japan side's customers so far. Missions section: new intro line under the heading ("Four projects, one owner: I led each of them from a blank page to go-live."), a "MY ROLE" line under the title of each mission card (M-01: "led from 0 → go-live, still leading monthly releases"; M-02 to M-04: "led from 0 → go-live"), and a new second sentence in the save file note ("I led all four missions from zero to go-live.").
 - **2026-12-07 · Add squash-and-spring letter hover to nav links** — No text change. Navigation labels now animate letter by letter on hover or keyboard focus.
 - **2026-12-04 · Add CONTENT.md** — Initial extraction of all English content from `index.html` (state as of commit `64200f6`).
