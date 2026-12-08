@@ -27,11 +27,12 @@ About · Quests · Missions · Wins · Skills · Creds · Contact
 - **Prompt:** `C:\> WHOAMI_`
 - **Name:** DUONG NHAT TINH
 - **Roles:** TEAM LEAD · SOLUTION ARCHITECT · FULL STACK ENGINEER
-- **Lead:** 5+ years in software engineering and 4+ years leading cross-functional teams that deliver enterprise-grade solutions for Japanese customers.
+- **Lead:** 9+ years in software engineering, including 5+ years leading cross-functional teams that deliver enterprise-grade solutions for Japanese customers.
 - **Email:** duongnhattinh95@gmail.com
 - **Phone:** 0919 837 096 (+84919837096)
 - **Location:** Ho Chi Minh City, Vietnam
-- **Buttons:** CONTACT ME · VIEW QUESTS
+- **LinkedIn:** link in the contact row *(placeholder, no URL yet, click does nothing)*
+- **Buttons:** CONTACT ME · VIEW QUESTS · DOWNLOAD CV (PDF) *(placeholder, no file linked yet, click does nothing)*
 - **Avatar:** pixel portrait (`assets/avatar-pixel.png`), real photo on hover (`assets/avatar.jpg`)
 - **Speech bubble:** HELLO, WORLD!
 - **Stamp:** AWS CERTIFIED SA
@@ -40,18 +41,21 @@ About · Quests · Missions · Wins · Skills · Creds · Contact
 
 ### Marquee — *NOW PLAYING*
 
-TEAM LEAD @ CARE CONNECT VIETNAM ✦ TEAM OF 15 (11 DEV + 4 QA) ✦ AWS COST -87% ✦ DATA PIPELINE 1H → 5MIN ✦ 400 CORPORATE CUSTOMERS ✦ AWS CERTIFIED SOLUTIONS ARCHITECT ✦ JAPANESE N3
+TEAM LEAD @ CARE CONNECT VIETNAM ✦ TEAM OF 15 (11 DEV + 4 QA) ✦ CARE PLATFORM AWS COST -87% ✦ DATA PIPELINE 1H → 5MIN ✦ 400 CORPORATE CUSTOMERS ✦ AWS CERTIFIED SOLUTIONS ARCHITECT ✦ JAPANESE N3
 
 ---
 
 ## 01 · About — *ABOUT ME*
 
-Team lead with over **5 years of experience** in software engineering and **4+ years leading cross-functional development teams** delivering enterprise-grade solutions for Japanese customers.
+Team lead with over **9 years of experience** in software engineering, including **5+ years leading cross-functional development teams** delivering enterprise-grade solutions for Japanese customers.
 
-Currently leading a team of **15 professionals (11 Developers and 4 QA/Testers)**.
+Currently leading a team of **15 professionals (11 Developers and 4 QA/Testers)**. Since **2024** I have held full authority over my projects, from planning and task allocation to delivery, and I am the main owner of the output of most of the company's web products.
 
-**Responsible for:**
-Solution Architecture · Team Leadership · Requirement Analysis · Database Design · UI/UX Design · Infrastructure Planning · Technical Governance · Quality Assurance · Stakeholder Management
+**Responsible for — Delivery & people:**
+Team Leadership · Stakeholder Management · Requirement Analysis · Quality Assurance · Technical Governance
+
+**Responsible for — Technical design:**
+Solution Architecture · Database Design · Infrastructure Planning · UI/UX Design
 
 **Strong background in:**
 Scalable System Design · Performance Optimization · Cloud Cost Optimization · Enterprise Software Delivery
@@ -60,9 +64,9 @@ Scalable System Design · Performance Optimization · Cloud Cost Optimization ·
 
 | Stat | Detail | Value |
 |---|---|---|
-| Experience | software engineering | 5+ yrs |
+| Experience | software engineering | 9+ yrs |
 | Party size | 11 Dev + 4 QA | 15 |
-| AWS cost | $800 → $100 / month | -87% |
+| AWS cost | M-01 · $800 → $100 / month | -87% |
 | Pipeline speed | 1 hour → 5 minutes | 12× |
 | Users served | 400 corporate customers | 7,000+ |
 
@@ -75,6 +79,8 @@ Scalable System Design · Performance Optimization · Cloud Cost Optimization ·
 
 Responsibilities:
 - Lead team of 15 engineers (11 Dev + 4 QA)
+- Full project authority since 2024: planning, task allocation and delivery
+- Main owner of the output of most of the company's web products
 - Own technical architecture and engineering strategy
 - Design infrastructure & deployment architecture
 - Conduct architecture & code reviews
@@ -84,7 +90,7 @@ Responsibilities:
 Key achievements:
 - Cut processing time from **1h to 5min** by migrating local data processing to a cloud-based data pipeline
 - Designed systems for **400 corporate customers & 7,000+ users**
-- Optimized system performance & reduced monthly AWS infrastructure cost by **over 87% ($800 → $100/month)**
+- Optimized system performance & reduced the monthly AWS infrastructure cost of the real-time care platform (M-01) by **over 87% ($800 → $100/month)**
 - Delivered **3 enterprise & 2 internal systems**
 
 ### Stage 04 — Business Design / Solution Designer
@@ -100,13 +106,14 @@ Achievements:
 **Care Connect Vietnam · Ho Chi Minh City** · Mar 2020 → Mar 2023
 
 Achievements:
+- Sub-lead from late 2021
 - Led critical business feature development
 - Participated in WinForms to Web migration
 - Improved database performance
 - Modernized legacy systems
 
 ### Stage 02 — Full Stack Developer
-**FPT Information System · Ho Chi Minh City** · Aug 2019 → Mar 2020
+**FPT Information System · Ho Chi Minh City** · Sep 2018 → Feb 2020
 
 Achievements:
 - Developed enterprise payment modules
@@ -114,7 +121,7 @@ Achievements:
 - Reduced production incidents
 
 ### Stage 01 — Frontend Developer
-**Freelancer · Macau Customer** · Jun 2017 → Jul 2019
+**Freelancer · Macau Customer** · Jun 2017 → Jul 2018
 
 Achievements:
 - Delivered websites and landing pages
@@ -125,15 +132,19 @@ Achievements:
 
 ## 03 · Missions (case studies) — *MISSIONS COMPLETE*
 
+Intro: Four projects, one owner: I led each of them from a blank page to go-live.
+
 ### M-01 — Real-time care platform for nursing homes
 *Flagship · Healthcare* · Status: **In progress**
 
+Role: MY ROLE: led from 0 → go-live, still leading monthly releases
+
 Results:
 - **-87%** — monthly cloud cost · $800 → $100
-- **150k → 500k+** — devices today → planned capacity
+- **150k → 500k+** — client's device target → designed capacity
 
 Challenge (*Boss*):
-Care staff in Japanese nursing homes needed residents' health information and daily schedules to show up on every device as soon as they change. The old setup was costly to run and could not keep up as more facilities joined.
+Care staff in Japanese nursing homes needed residents' health information and daily schedules to show up on every device as soon as they change. The old setup was costly to run and could not keep up as more facilities joined. The platform reaches only a small share of the Japan side's customers so far, so it has to be ready to grow.
 
 Approach (*Strategy*):
 - Worked with the Japanese client to turn "real-time" into clear, measurable goals: how fast updates must arrive, how many facilities to support, and the budget limit.
@@ -151,10 +162,12 @@ How it works (*how-it-works.map*):
    ▼ a short "new data" signal to each facility
 3. **Live connection** — knows which facilities are online
    ▼ devices pull the latest data
-4. **Staff devices · 150k** — planned for 500k+
+4. **Staff devices · target 150k** — designed for 500k+
 
 ### M-02 — Moving data processing to the cloud
 *Operations · Data* · Status: **Clear**
+
+Role: MY ROLE: led from 0 → go-live
 
 Results:
 - **1h → 5min** — processing time
@@ -172,6 +185,8 @@ Tags: Scope Planning · Cloud Migration · Risk Management
 ### M-03 — Online classes with Google Workspace
 *Education* · Status: **Clear**
 
+Role: MY ROLE: led from 0 → go-live
+
 Results:
 - **300+** — users
 
@@ -187,6 +202,8 @@ Tags: Solution Proposal · Requirement Analysis · Process Automation
 ### M-04 — Workspace booking platform
 *New Product* · Status: **Clear**
 
+Role: MY ROLE: led from 0 → go-live
+
 Results:
 - **7** — team members
 - **Day 1** — AI-assisted workflow
@@ -200,7 +217,7 @@ Approach:
 
 Tags: Team Building · Roadmap Planning · Agile Project Delivery
 
-> **Save file note:** Client work for Japanese customers, so no screenshots. Delivered 3 enterprise and 2 internal systems serving 400 corporate customers and 7,000+ users. Client names and internal tool names stay private.
+> **Save file note:** Client work for Japanese customers, so no screenshots. I led all four missions from zero to go-live. Delivered 3 enterprise and 2 internal systems serving 400 corporate customers and 7,000+ users. Client names and internal tool names stay private.
 
 ---
 
@@ -242,7 +259,7 @@ Tags: Team Building · Roadmap Planning · Agile Project Delivery
 
 **Education**
 - **HUTECH** — Ho Chi Minh City University of Technology
-  BSc Information Technology · Major: Information Systems
+  BSc Information Technology · Major: Information Systems · Graduated 2017
 
 **Languages**
 
@@ -262,6 +279,8 @@ Have a project or a role in mind? Send me a message.
 
 - duongnhattinh95@gmail.com
 - 0919 837 096
+- LinkedIn *(placeholder, no URL yet)*
+- DOWNLOAD CV (PDF) *(placeholder, no file linked yet)*
 
 THANKS FOR VISITING!
 
@@ -282,5 +301,6 @@ THANKS FOR VISITING!
 Newest first. One entry per commit that changes site content.
 Format: `YYYY-MM-DD · <commit subject>` followed by what changed in the content.
 
+- **2026-12-08 · Update ownership, timeline, M-01 figures and CV / LinkedIn placeholders** — About and Stage 05 now state full project authority since 2024 (planning, task allocation, delivery) and main ownership of the output of most of the company's web products. Leading time reads "5+ years" as part of the 9+ years (was "4+ years"), and Stage 03 gains "Sub-lead from late 2021". The nine "Responsible for" items are split into two groups, "Delivery & people" and "Technical design" (same items). New DOWNLOAD CV (PDF) button and LinkedIn link in the hero and the Contact section; both are placeholders with no target yet, so a click does nothing. Experience is now "9+ years" (hero, About, stat sheet; was 5+). Dates: FPT is Sep 2018 → Feb 2020, Freelancer is Jun 2017 → Jul 2018. Education shows "Graduated 2017". The -87% AWS cost is labelled as the M-01 care platform in the marquee, stat sheet and Stage 05 achievement. M-01: 150k is the client's device target (not today's count) with 500k+ as designed capacity; the challenge now notes that the platform reaches only a small share of the Japan side's customers so far. Missions section: new intro line under the heading ("Four projects, one owner: I led each of them from a blank page to go-live."), a "MY ROLE" line under the title of each mission card (M-01: "led from 0 → go-live, still leading monthly releases"; M-02 to M-04: "led from 0 → go-live"), and a new second sentence in the save file note ("I led all four missions from zero to go-live.").
 - **2026-12-07 · Add squash-and-spring letter hover to nav links** — No text change. Navigation labels now animate letter by letter on hover or keyboard focus.
 - **2026-12-04 · Add CONTENT.md** — Initial extraction of all English content from `index.html` (state as of commit `64200f6`).
