@@ -18,7 +18,7 @@
 
 ## Navigation
 
-About · Quests · Missions · Wins · Skills · Creds · Contact
+About · Experience · Projects · Highlights · Skills · Certifications · Contact
 
 ---
 
@@ -26,20 +26,20 @@ About · Quests · Missions · Wins · Skills · Creds · Contact
 
 - **Prompt:** `C:\> WHOAMI_`
 - **Name:** DUONG NHAT TINH
-- **Roles:** TEAM LEAD · SOLUTION ARCHITECT · FULL STACK ENGINEER
+- **Roles:** TEAM LEAD · SOLUTION ARCHITECT
 - **Lead:** 9+ years in software engineering, including 4+ years leading cross-functional teams that deliver enterprise-grade solutions for Japanese customers.
 - **Email:** duongnhattinh95@gmail.com
 - **Phone:** +84 919 837 096
 - **Location:** Ho Chi Minh City, Vietnam
 - **LinkedIn:** link in the contact row *(placeholder, no URL yet, click does nothing)*
-- **Buttons:** CONTACT ME · VIEW QUESTS · DOWNLOAD CV (PDF) *(placeholder, no file linked yet, click does nothing)*
+- **Buttons:** CONTACT ME · VIEW EXPERIENCE · DOWNLOAD CV (PDF) *(placeholder, no file linked yet, click does nothing)*
 - **Avatar:** pixel portrait (`assets/avatar-pixel.png`), real photo on hover (`assets/avatar.jpg`)
 - **Speech bubble:** HELLO, WORLD!
 - **Stamp:** AWS CERTIFIED SA
-- **Hint:** [ HOVER TO SEE THE REAL ME ]
-- **Scroll hint:** ▼ SCROLL TO START ▼
+- **Hint:** [ HOVER FOR PHOTO ]
+- **Scroll hint:** ▼ SCROLL DOWN ▼
 
-### Marquee — *NOW PLAYING*
+### Marquee — *AT A GLANCE*
 
 TEAM LEAD @ CARE CONNECT VIETNAM ✦ TEAM OF 15 (11 DEV + 4 QA) ✦ CARE PLATFORM AWS COST -87% ✦ DATA PIPELINE 1H → 5MIN ✦ 400 CORPORATE CUSTOMERS ✦ AWS CERTIFIED SOLUTIONS ARCHITECT (ASSOCIATE) ✦ JAPANESE N3
 
@@ -60,21 +60,21 @@ Solution Architecture · Database Design · Infrastructure Planning · UI/UX Des
 **Strong background in:**
 Scalable System Design · Performance Optimization · Cloud Cost Optimization · Enterprise Software Delivery
 
-### Stat sheet — *player.sav* (CLASS: TEAM LEAD)
+### Stat sheet — *profile.txt* (ROLE: TEAM LEAD)
 
 | Stat | Detail | Value |
 |---|---|---|
 | Experience | software engineering | 9+ yrs |
-| Party size | 11 Dev + 4 QA | 15 |
+| Team size | 11 Dev + 4 QA | 15 |
 | AWS cost | M-01 · $800 → $100 / month | -87% |
 | Pipeline speed | 1 hour → 5 minutes | 12× |
 | Users served | 400 corporate customers | 7,000+ |
 
 ---
 
-## 02 · Experience — *QUEST LOG*
+## 02 · Experience — *EXPERIENCE*
 
-### Stage 05 — Team Lead
+### 05 — Team Lead
 **Care Connect Vietnam · Ho Chi Minh City** · Jan 2024 → Present
 
 Responsibilities:
@@ -89,7 +89,7 @@ Key achievements:
 - Optimized system performance & reduced the monthly AWS infrastructure cost of the real-time care platform (M-01) by **over 87% ($800 → $100/month)**
 - Delivered **3 enterprise & 2 internal systems**
 
-### Stage 04 — Business Design / Solution Designer
+### 04 — Business Design / Solution Designer
 **Care Connect Japan · Japan (full-time employee, 10 months)** · Mar 2023 → Jan 2024
 
 Key work:
@@ -97,7 +97,7 @@ Key work:
 - Turned business requests into specifications the engineers could build from
 - Main product: moving data processing to the cloud (M-02), where I defined the scope and agreed the speed targets with the client
 
-### Stage 03 — Senior Full Stack Developer
+### 03 — Senior Full Stack Developer
 **Care Connect Vietnam · Ho Chi Minh City** · Mar 2020 → Mar 2023
 
 Key work:
@@ -106,7 +106,7 @@ Key work:
 - Took part in moving a WinForms system to the web
 - Tuned database queries for better performance
 
-### Stage 02 — Full Stack Developer
+### 02 — Full Stack Developer
 **FPT Information System · Ho Chi Minh City** · Sep 2018 → Feb 2020
 
 Key work:
@@ -114,7 +114,7 @@ Key work:
 - Built a web app for viewing and approving payment requests at a steel manufacturer, from the SQL layer to the web pages (M-06)
 - Worked on solution proposals for enterprise clients
 
-### Stage 01 — Frontend Developer
+### 01 — Frontend Developer
 **Freelancer · Macau Customer** · Jun 2017 → Jul 2018
 
 Key work:
@@ -124,20 +124,20 @@ Key work:
 
 ---
 
-## 03 · Missions (case studies) — *MISSIONS COMPLETE*
+## 03 · Projects (case studies) — *KEY PROJECTS*
 
 Intro: Four projects I led from a blank page to go-live, and two earlier systems I built as a developer.
 
 ### M-01 — Real-time care platform for nursing homes
-*Real-Time Care* · Status: **In progress**
+*Real-Time Care* · Status: **Live · ongoing**
 
 Role: MY ROLE: led from 0 → go-live, still leading monthly releases
 
 Results:
 - **-87%** — monthly cloud cost · $800 → $100
-- **150k → 500k** — device capacity built → target
+- **150k** — devices supported today · target 500k
 
-Challenge (*Boss*):
+Challenge (*Challenge*):
 Care staff in Japanese nursing homes needed residents' health information and daily schedules to show up on every device as soon as they change. The old setup was costly to run and could not keep up as more facilities joined. The platform reaches only a small share of the Japan side's customers so far, so it has to be ready to grow.
 
 Approach (*Strategy*):
@@ -159,7 +159,7 @@ How it works (*how-it-works.map*):
 4. **Staff devices · built for 150k** — target 500k
 
 ### M-02 — Moving data processing to the cloud
-*Data Processing* · Status: **Clear**
+*Data Processing* · Status: **Delivered**
 
 Role: MY ROLE: led from 0 → go-live
 
@@ -177,7 +177,7 @@ Approach:
 Tags: Scope Planning · Cloud Migration · Risk Management
 
 ### M-03 — Online classes with Google Workspace
-*Online Classes* · Status: **Clear**
+*Online Classes* · Status: **Delivered**
 
 Role: MY ROLE: led from 0 → go-live
 
@@ -194,7 +194,7 @@ Approach:
 Tags: Solution Proposal · Requirement Analysis · Process Automation
 
 ### M-04 — Workspace booking platform
-*Booking* · Status: **Clear**
+*Booking* · Status: **Delivered**
 
 Role: MY ROLE: led from 0 → go-live
 
@@ -212,7 +212,7 @@ Approach:
 Tags: Team Building · Roadmap Planning · Agile Project Delivery
 
 ### M-05 — Milk payment system for dairy farmers
-*Payments* · Status: **Clear** · card two columns wide, sharing the last row with M-06
+*Payments* · Status: **Delivered** · card two columns wide, sharing the last row with M-06
 
 Role: MY ROLE: developer · payment module & farmer portal
 
@@ -240,7 +240,7 @@ How it works (*how-it-works.map*):
 4. **Bank** — pays 2,500+ farmers
 
 ### M-06 — Payment request approval web app
-*Approvals* · Status: **Clear**
+*Approvals* · Status: **Delivered**
 
 Role: MY ROLE: full stack developer · SQL to web pages
 
@@ -258,7 +258,7 @@ Approach:
 
 Tags: SQL Server · Web API · HTML / CSS · WinForms
 
-> **Save file note:** Client work, mostly for Japanese customers, so no screenshots. I led M-01 to M-04 from zero to go-live; M-05 and M-06 are earlier systems I worked on as a developer. In total I have delivered 5 enterprise and 2 internal systems; those at my current company serve 400 corporate customers and 7,000+ users. Client names and internal tool names stay private.
+> **Note:** Client work, mostly for Japanese customers, so no screenshots. I led M-01 to M-04 from zero to go-live; M-05 and M-06 are earlier systems I worked on as a developer. In total I have delivered 5 enterprise and 2 internal systems; those at my current company serve 400 corporate customers and 7,000+ users. Client names and internal tool names stay private.
 
 ---
 
@@ -271,13 +271,13 @@ Tags: SQL Server · Web API · HTML / CSS · WinForms
 
 ---
 
-## 05 · Skills — *SKILL TREE*
+## 05 · Skills — *SKILLS*
 
 **Leadership:** Technical Leadership · Engineering Team Management · Agile Project Delivery · Stakeholder Management · Technical Mentoring · Release Management
 
 **Architecture:** Solution Architecture · Cloud Architecture (AWS) · Database Design · System Integration Design · Scalability Planning · Performance Tuning
 
-### Technical skills — *inventory.txt*
+### Technical skills — *skills.txt*
 
 | Area | Skills |
 |---|---|
@@ -293,7 +293,7 @@ Tags: SQL Server · Web API · HTML / CSS · WinForms
 
 ---
 
-## 06 · Credentials — *BADGES & ITEMS*
+## 06 · Credentials — *CERTIFICATIONS & EDUCATION*
 
 **Certifications**
 - AWS Certified Solutions Architect — Associate
@@ -343,6 +343,7 @@ THANKS FOR VISITING!
 Newest first. One entry per commit that changes site content.
 Format: `YYYY-MM-DD · <commit subject>` followed by what changed in the content.
 
+- **2026-12-09 · Replace game wording with CV wording and clarify M-01 status and scale** — Section titles: QUEST LOG → EXPERIENCE, MISSIONS COMPLETE → KEY PROJECTS, SKILL TREE → SKILLS, BADGES & ITEMS → CERTIFICATIONS & EDUCATION. Labels: CLASS → ROLE, PARTY SIZE → TEAM SIZE, BOSS → CHALLENGE, STRATEGY → APPROACH, CLEAR → DELIVERED, SAVE FILE NOTE → NOTE, NOW PLAYING → AT A GLANCE, "HOVER TO SEE THE REAL ME" → "HOVER FOR PHOTO", "SCROLL TO START" → "SCROLL DOWN"; job cards show "05" instead of "STAGE 05"; the scroll progress bar loses its "EXP" label; window titles player.sav → profile.txt and inventory.txt → skills.txt. Japanese uses CV wording throughout (window titles translated too) and Vietnamese follows it. Nav labels change from game terms to standard ones: Quests → Experience, Missions → Projects, Wins → Highlights, Creds → Certifications (section headings keep the game style); the hero button reads "VIEW EXPERIENCE". The hero shows two roles, TEAM LEAD and SOLUTION ARCHITECT ("FULL STACK ENGINEER" removed). M-01 status changes from "IN PROGRESS" to "LIVE · ONGOING", and the capacity figure from "150k → 500k, device capacity built → target" to "150k, devices supported today · target 500k". Adjacent labels and values in the markup now have a space between them, so copied or extracted text no longer runs words together; nothing changes on screen.
 - **2026-12-09 · Correct leadership years and align the English, Japanese and Vietnamese copy** — Leadership experience goes from "5+ years" to "4+ years" in the hero and About, matching the timeline (sub-lead from late 2021 to March 2023, team lead since January 2024); About adds "(sub-lead and team lead)". Stage 05 now says the owner designs the infrastructure and runs architecture and code reviews (was "review infrastructure design and code"). M-06: "material receipts and payments" becomes "materials coming in and going out" (stock, not money). M-03: "A college" becomes "A vocational school" (and "the school's platform"), matching the Japanese 専門学校. Japanese only: About now states full authority over projects like the other languages; the save file note adds "mostly for Japanese customers" and that M-01 to M-04 were led from zero to go-live; hero lead shortened so it no longer repeats the About paragraph. M-01, M-04: sentences that stopped at a particle now end properly. M-02, M-04, Stage 04: more natural wording for the speed target, the migration plan and the roadmap line. M-06: 入出金 corrected to 入出庫 (goods in and out, not money); the two figures now read as counts for the existing system.
 - **2026-12-09 · Rework Skills and Quest Log, add two earlier systems as missions M-05 and M-06** — Quest Log: every line now names a concrete piece of work. Stage 05 responsibilities go from eight lines to four (team of 15; planning, task allocation and delivery for most web products with a monthly release; technical architecture and reviews; Japanese stakeholders and mentoring). Stage 04 drops "Improved requirement quality", "Accelerated communication efficiency" and "Reduced development rework" and now describes the link role in Japan, turning business requests into specifications, and M-02 as the main product. Stage 03 goes from five lines to four ("Modernized legacy systems" is merged into the WinForms-to-web line; "Improved database performance" becomes "Tuned database queries for better performance"). The list label of Stages 01 to 04 changes from "ACHIEVEMENTS" to "KEY WORK". Missions: new card M-05 "Milk payment system for dairy farmers" (label: Payments, role: developer · payment module & farmer portal) with results 2,500+ dairy farmers and 50+ report forms, a challenge, four approach points, tags .NET Core · Oracle · DevExtreme and a four-step "how it works" flow. New card M-06 "Payment request approval web app" (label: Approvals, role: full stack developer · SQL to web pages) with results 20+ report forms and 20+ functions in the system, a challenge, four approach points and tags SQL Server · Web API · HTML / CSS · WinForms. The intro now reads "Four projects I led from a blank page to go-live, and two earlier systems I built as a developer.", and the save file note says M-01 to M-04 were led from zero to go-live while M-05 and M-06 are earlier systems worked on as a developer. The note's count changes from "Delivered 3 enterprise and 2 internal systems serving 400 corporate customers and 7,000+ users" to "In total I have delivered 5 enterprise and 2 internal systems; those at my current company serve 400 corporate customers and 7,000+ users" (Stage 05 keeps "3 enterprise & 2 internal systems"). Mission labels now all name what the system does: M-01 "Real-Time Care" (was "Flagship · Healthcare"), M-02 "Data Processing" (was "Operations · Data"), M-03 "Online Classes" (was "Education"), M-04 "Booking" (was "New Product"), M-05 "Payments", M-06 "Approvals". Stage 02 (FPT Information System): "Developed enterprise payment modules" becomes "Built the payment module and the farmer web portal of a milk payment system for a multinational dairy company (M-05)", and a second line is added: "Built a web app for viewing and approving payment requests at a steel manufacturer, from the SQL layer to the web pages (M-06)". A third line is added: "Worked on solution proposals for enterprise clients". The lines "Supported production deployments" and "Reduced production incidents" are removed. Skills: the "Expertise" window is removed (it repeated the technical skills table), leaving Leadership and Architecture with six items each. Leadership drops Resource Planning, Software Quality Governance and Risk Management and adds Release Management. Architecture drops System Architecture and UI/UX Design, and renames Cloud Architecture to "Cloud Architecture (AWS)" and Performance Engineering to "Performance Tuning". The technical skills table grows from five rows to seven: Languages adds SQL / PL/SQL; Backend lists ASP.NET Core, .NET Framework (Web API), Entity Framework Core, Dapper, Node.js and Google Workspace APIs; Frontend now lists Angular, RxJS, PrimeNG, DevExtreme, HTML and SCSS; Database adds DynamoDB and Firebase Realtime Database; the Cloud row (AWS, GCP, Infra Design, System Design, Monitoring) is replaced by "AWS Architecture", "CI/CD & IaC" and "Process" rows. GCP is no longer listed.
 - **2026-12-08 · Correct M-01 scale and revise Japanese copy, phone and certificate level** — English: the phone number is shown in international form (+84 919 837 096), the ticker reads "AWS CERTIFIED SOLUTIONS ARCHITECT (ASSOCIATE)", and the expertise chip "Realtime Database" is now "Firebase Realtime Database". Stage 04's location line reads "Care Connect Japan · Japan (full-time employee, 10 months)". Japanese only (not tracked in this file): wording fixed after a native-style review, job titles unified to エンジニア, the mission labels read 課題 / 取り組み / 担当フェーズ instead of the game terms, and Stage 04 notes the 10 months worked in Japan as a full-time employee. M-01 had the two figures the wrong way round. The result tile now reads "150k → 500k · device capacity built → target" (was "150k → 500k+ · client's device target → designed capacity"), the rollout bullet says the architecture is built for 150k devices with 500k as the target (was "can grow to 500k+ devices without being rebuilt"), and the last flow node reads "Staff devices · built for 150k · target 500k".
