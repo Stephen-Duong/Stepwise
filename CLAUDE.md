@@ -11,6 +11,7 @@ mission, skill, credential, contact detail, meta title/description, or a new pag
 1. Update the matching section of `CONTENT.md` (English only; ignore JA/VI).
 2. Add a line at the top of the **Changelog** section at the bottom of `CONTENT.md`:
    `- **YYYY-MM-DD · <commit subject>** — <what changed in the content>`
+   Keep it to one short line; the owner does not read long entries.
 3. Include `CONTENT.md` in the same commit (or at least in the same push).
 
 Pure style/animation/script changes that alter no text need no content edit;
