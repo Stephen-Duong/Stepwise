@@ -33,7 +33,7 @@ About · Experience · Projects · Highlights · Skills · Certifications · Con
 - **Phone:** +84 919 837 096
 - **Location:** Ho Chi Minh City, Vietnam
 - **LinkedIn:** link in the contact row *(placeholder, no URL yet, click does nothing)*
-- **Buttons:** CONTACT ME · VIEW EXPERIENCE · DOWNLOAD CV (PDF) *(placeholder, no file linked yet, click does nothing)*
+- **Buttons:** CONTACT ME · VIEW EXPERIENCE · DOWNLOAD CV (PDF) *(downloads `cv/Duong_Nhat_Tinh_CV.pdf`)*
 - **Avatar:** pixel portrait (`assets/avatar-pixel.png`), real photo on hover (`assets/avatar.jpg`)
 - **Speech bubble:** HELLO, WORLD!
 - **Stamp:** AWS CERTIFIED SA
@@ -323,7 +323,7 @@ Have a project or a role in mind? Send me a message.
 - duongnhattinh95@gmail.com
 - +84 919 837 096
 - LinkedIn *(placeholder, no URL yet)*
-- DOWNLOAD CV (PDF) *(placeholder, no file linked yet)*
+- DOWNLOAD CV (PDF) *(downloads `cv/Duong_Nhat_Tinh_CV.pdf`)*
 
 THANKS FOR VISITING!
 
@@ -335,7 +335,7 @@ THANKS FOR VISITING!
 
 - Boot screen: `DNT-OS v1.0 (C) 2017-{year}` · `> LOADING RESUME.EXE ...` · CLICK TO SKIP
 - Back-to-top button: "Back to top" (pixel coin block)
-- CV file in repo (not linked on the page yet): `DNT_CV.pdf`
+- CV: `cv/Duong_Nhat_Tinh_CV.pdf` (A4, 2 pages, English), printed from `cv/cv.html`, which follows this file: summary, key results, experience, selected projects (M-01 to M-06 without codes), skills, certifications, education, languages. LinkedIn is not in the CV yet.
 
 ---
 
@@ -344,6 +344,7 @@ THANKS FOR VISITING!
 Newest first. One entry per commit that changes site content.
 Format: `YYYY-MM-DD · <commit subject>` followed by what changed in the content.
 
+- **2026-12-09 · Add the CV PDF and link the download buttons** — New two-page English CV `cv/Duong_Nhat_Tinh_CV.pdf` (source `cv/cv.html`) matching the site: Team Lead · Solution Architect, 9+ years with 4+ leading, the five roles, the six projects, skills, certifications, education and languages. Both DOWNLOAD CV (PDF) buttons (hero and Contact) now download it; they were placeholders. The old `DNT_CV.pdf` (Technical Lead / Full Stack Engineer, 5+ years) is removed.
 - **2026-12-09 · Add link preview and icons, fix the page description and the M-06 stack** — Page description now reads "Team Lead and Solution Architect in Ho Chi Minh City. 9+ years in software engineering, 4+ years leading teams that deliver enterprise systems for Japanese customers." (was "Team Lead, Solution Architect and Full Stack Engineer based in Ho Chi Minh City"); the Japanese and Vietnamese versions switch with the language. Shared links now show a 1200 × 630 preview card (pixel portrait, name, both roles, "Enterprise systems for Japanese customers", site address) instead of the raw photo, and the site has a favicon and home-screen icon (the pixel computer from the nav logo). M-06 tag "Web API" becomes "ASP.NET Web API (.NET Framework)".
 - **2026-12-09 · Replace game wording with CV wording and clarify M-01 status and scale** — Section titles: QUEST LOG → EXPERIENCE, MISSIONS COMPLETE → KEY PROJECTS, SKILL TREE → SKILLS, BADGES & ITEMS → CERTIFICATIONS & EDUCATION. Labels: CLASS → ROLE, PARTY SIZE → TEAM SIZE, BOSS → CHALLENGE, STRATEGY → APPROACH, CLEAR → DELIVERED, SAVE FILE NOTE → NOTE, NOW PLAYING → AT A GLANCE, "HOVER TO SEE THE REAL ME" → "HOVER FOR PHOTO", "SCROLL TO START" → "SCROLL DOWN"; job cards show "05" instead of "STAGE 05"; the scroll progress bar loses its "EXP" label; window titles player.sav → profile.txt and inventory.txt → skills.txt. Japanese uses CV wording throughout (window titles translated too) and Vietnamese follows it. Nav labels change from game terms to standard ones: Quests → Experience, Missions → Projects, Wins → Highlights, Creds → Certifications (section headings keep the game style); the hero button reads "VIEW EXPERIENCE". The hero shows two roles, TEAM LEAD and SOLUTION ARCHITECT ("FULL STACK ENGINEER" removed). M-01 status changes from "IN PROGRESS" to "LIVE · ONGOING", and the capacity figure from "150k → 500k, device capacity built → target" to "150k, devices supported today · target 500k". Adjacent labels and values in the markup now have a space between them, so copied or extracted text no longer runs words together; nothing changes on screen.
 - **2026-12-09 · Correct leadership years and align the English, Japanese and Vietnamese copy** — Leadership experience goes from "5+ years" to "4+ years" in the hero and About, matching the timeline (sub-lead from late 2021 to March 2023, team lead since January 2024); About adds "(sub-lead and team lead)". Stage 05 now says the owner designs the infrastructure and runs architecture and code reviews (was "review infrastructure design and code"). M-06: "material receipts and payments" becomes "materials coming in and going out" (stock, not money). M-03: "A college" becomes "A vocational school" (and "the school's platform"), matching the Japanese 専門学校. Japanese only: About now states full authority over projects like the other languages; the save file note adds "mostly for Japanese customers" and that M-01 to M-04 were led from zero to go-live; hero lead shortened so it no longer repeats the About paragraph. M-01, M-04: sentences that stopped at a particle now end properly. M-02, M-04, Stage 04: more natural wording for the speed target, the migration plan and the roadmap line. M-06: 入出金 corrected to 入出庫 (goods in and out, not money); the two figures now read as counts for the existing system.
