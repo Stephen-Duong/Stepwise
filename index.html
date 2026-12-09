@@ -291,6 +291,7 @@
     .mission .status { flex: none; font-size: 11px; padding: 1px 7px; border: 2px solid var(--ink); background: var(--white); }
     .mission .status.clear { background: var(--ink); color: var(--paper); }
     .mission.boss { grid-column: 1 / -1; }
+    .mission.wide { grid-column: span 2; }
     .mission.boss .win-bar { background: var(--ink); color: var(--paper); }
     .mission.boss .win-bar .lvl i { background: var(--paper); color: var(--ink); }
     .mission.boss .status { background: var(--blue); color: var(--paper); border-color: var(--paper); }
@@ -333,7 +334,7 @@
     .hl:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--blue-l); }
 
     /* Skills */
-    .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .comp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .inv { margin-top: 28px; }
     .inv-row { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 2px dotted var(--blue-l); }
     .inv-row:last-child { border-bottom: 0; }
@@ -467,6 +468,7 @@
       .hero .wrap { grid-template-columns: 1fr; }
       .crt-wrap { margin-top: 30px; width: min(320px, 74vw); }
       .about, .comp-grid, .cred-grid, .missions, .m-cols { grid-template-columns: 1fr; }
+      .mission.wide { grid-column: auto; }
       .hl-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 760px) {
@@ -660,14 +662,10 @@
                 <div>
                   <span class="label" data-i18n="exp.resp">&gt; RESPONSIBILITIES</span>
                   <ul class="px-list" data-i18n="exp.l5">
-                    <li>Lead team of 15 engineers (11 Dev + 4 QA)</li>
-                    <li>Full project authority since 2024: planning, task allocation and delivery</li>
-                    <li>Main owner of the output of most of the company's web products</li>
-                    <li>Own technical architecture and engineering strategy</li>
-                    <li>Design infrastructure &amp; deployment architecture</li>
-                    <li>Conduct architecture &amp; code reviews</li>
-                    <li>Collaborate directly with Japanese stakeholders</li>
-                    <li>Mentor engineering teams</li>
+                    <li>Lead a team of 15 engineers (11 Dev + 4 QA)</li>
+                    <li>Own planning, task allocation and delivery for most of the company's web products, with a release every month</li>
+                    <li>Own the technical architecture; review infrastructure design and code</li>
+                    <li>Work directly with Japanese stakeholders and mentor the engineers</li>
                   </ul>
                 </div>
                 <div>
@@ -688,12 +686,11 @@
             <div class="win-body">
               <h3 data-i18n="exp.j4">Business Design / Solution Designer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o4">Care Connect Japan · Japan (full-time employee, 10 months)</span></div>
-              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; KEY WORK</span>
               <ul class="px-list" data-i18n="exp.l4">
-                <li>Bridged Japanese stakeholders and engineering teams</li>
-                <li>Improved requirement quality</li>
-                <li>Accelerated communication efficiency</li>
-                <li>Reduced development rework</li>
+                <li>Worked in Japan as the link between the business side and the engineering team in Vietnam</li>
+                <li>Turned business requests into specifications the engineers could build from</li>
+                <li>Main product: moving data processing to the cloud (M-02), where I defined the scope and agreed the speed targets with the client</li>
               </ul>
             </div>
           </article>
@@ -703,13 +700,12 @@
             <div class="win-body">
               <h3 data-i18n="exp.j3">Senior Full Stack Developer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o3">Care Connect Vietnam · Ho Chi Minh City</span></div>
-              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; KEY WORK</span>
               <ul class="px-list" data-i18n="exp.l3">
                 <li>Sub-lead from late 2021</li>
-                <li>Led critical business feature development</li>
-                <li>Participated in WinForms to Web migration</li>
-                <li>Improved database performance</li>
-                <li>Modernized legacy systems</li>
+                <li>Led the development of core business features</li>
+                <li>Took part in moving a WinForms system to the web</li>
+                <li>Tuned database queries for better performance</li>
               </ul>
             </div>
           </article>
@@ -719,11 +715,11 @@
             <div class="win-body">
               <h3 data-i18n="exp.j2">Full Stack Developer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o2">FPT Information System · Ho Chi Minh City</span></div>
-              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; KEY WORK</span>
               <ul class="px-list" data-i18n="exp.l2">
-                <li>Developed enterprise payment modules</li>
-                <li>Supported production deployments</li>
-                <li>Reduced production incidents</li>
+                <li>Built the payment module and the farmer web portal of a milk payment system for a multinational dairy company (M-05)</li>
+                <li>Built a web app for viewing and approving payment requests at a steel manufacturer, from the SQL layer to the web pages (M-06)</li>
+                <li>Worked on solution proposals for enterprise clients</li>
               </ul>
             </div>
           </article>
@@ -733,7 +729,7 @@
             <div class="win-body">
               <h3 data-i18n="exp.j1">Frontend Developer</h3>
               <div class="org"><span class="px-ico" data-px="pin"></span><span data-i18n="exp.o1">Freelancer · Macau Customer</span></div>
-              <span class="label top" data-i18n="exp.ach">&gt; ACHIEVEMENTS</span>
+              <span class="label top" data-i18n="exp.ach">&gt; KEY WORK</span>
               <ul class="px-list" data-i18n="exp.l1">
                 <li>Delivered websites and landing pages</li>
                 <li>Built API integrations</li>
@@ -750,11 +746,11 @@
     <section class="sec" id="missions">
       <div class="wrap">
         <div class="sec-head r"><span class="sec-no">03</span><h2 data-type data-i18n="ms.title">MISSIONS COMPLETE</h2><span class="sec-line"></span><span class="px-ico" data-px="flag"></span></div>
-        <p class="ms-intro r" data-i18n="ms.intro">Four projects, one owner: I led each of them from a blank page to go-live.</p>
+        <p class="ms-intro r" data-i18n="ms.intro">Four projects I led from a blank page to go-live, and two earlier systems I built as a developer.</p>
         <div class="missions">
 
           <article class="win mission boss r">
-            <div class="win-bar"><span class="lvl"><i>M-01</i><span data-i18n="ms.k1">FLAGSHIP · HEALTHCARE</span></span><span class="status" data-i18n="ms.wip">&#9654; IN PROGRESS</span></div>
+            <div class="win-bar"><span class="lvl"><i>M-01</i><span data-i18n="ms.k1">REAL-TIME CARE</span></span><span class="status" data-i18n="ms.wip">&#9654; IN PROGRESS</span></div>
             <div class="win-body">
               <div class="m-cols">
                 <div>
@@ -793,7 +789,7 @@
           </article>
 
           <article class="win mission r">
-            <div class="win-bar"><span class="lvl"><i>M-02</i><span data-i18n="ms.k2">OPERATIONS · DATA</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-bar"><span class="lvl"><i>M-02</i><span data-i18n="ms.k2">DATA PROCESSING</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
             <div class="win-body">
               <div class="m-head"><span class="px-ico" data-px="db"></span><div><h3 data-i18n="ms.h2">Moving data processing to the cloud</h3><span class="label" data-i18n="ms.role">MY ROLE: led from 0 → go-live</span></div></div>
               <div class="loot">
@@ -813,7 +809,7 @@
           </article>
 
           <article class="win mission r">
-            <div class="win-bar"><span class="lvl"><i>M-03</i><span data-i18n="ms.k3">EDUCATION</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-bar"><span class="lvl"><i>M-03</i><span data-i18n="ms.k3">ONLINE CLASSES</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
             <div class="win-body">
               <div class="m-head"><span class="px-ico" data-px="cap"></span><div><h3 data-i18n="ms.h3">Online classes with Google Workspace</h3><span class="label" data-i18n="ms.role">MY ROLE: led from 0 → go-live</span></div></div>
               <div class="loot">
@@ -832,7 +828,7 @@
           </article>
 
           <article class="win mission r">
-            <div class="win-bar"><span class="lvl"><i>M-04</i><span data-i18n="ms.k4">NEW PRODUCT</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-bar"><span class="lvl"><i>M-04</i><span data-i18n="ms.k4">BOOKING</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
             <div class="win-body">
               <div class="m-head"><span class="px-ico" data-px="brief"></span><div><h3 data-i18n="ms.h4">Workspace booking platform</h3><span class="label" data-i18n="ms.role">MY ROLE: led from 0 → go-live</span></div></div>
               <div class="loot">
@@ -851,8 +847,64 @@
             </div>
           </article>
 
+          <article class="win mission wide r">
+            <div class="win-bar"><span class="lvl"><i>M-05</i><span data-i18n="ms.k5">PAYMENTS</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-body">
+              <div class="m-cols">
+                <div>
+                  <div class="m-head"><span class="px-ico" data-px="code"></span><div><h3 data-i18n="ms.h5">Milk payment system for dairy farmers</h3><span class="label" data-i18n="ms.role5">MY ROLE: developer · payment module &amp; farmer portal</span></div></div>
+                  <div class="loot">
+                    <div data-i18n="ms.l5a"><b>2,500+</b><small>dairy farmers</small></div>
+                    <div data-i18n="ms.l5b"><b>50+</b><small>report forms</small></div>
+                  </div>
+                  <span class="label top" data-i18n="ms.boss">&gt; BOSS</span>
+                  <p data-i18n="ms.b5">A multinational dairy company buys milk from more than 2,500 farmers. What each farmer is paid depends on the volume delivered and on the measured quality, which sets the price per litre, and the figures behind it are spread over more than 50 report forms.</p>
+                  <span class="label top" data-i18n="ms.strat">&gt; STRATEGY</span>
+                  <ul class="px-list" data-i18n="ms.s5">
+                    <li>Built the payment module: it adds up the amounts from those report forms into one total per farmer, for payment cycles of 1, 3 or 6 months.</li>
+                    <li>Accountants check the totals on screen, then the system exports the transfer orders as a CSV file for the bank.</li>
+                    <li>Built the web portal where each farmer can view the reports about their own milk.</li>
+                    <li>Joined once the requirements were signed off, stayed through go-live, and later supported the maintenance team.</li>
+                  </ul>
+                  <div class="tags"><span class="tag hot">.NET Core</span><span class="tag">Oracle</span><span class="tag">DevExtreme</span></div>
+                </div>
+                <div class="flow" aria-label="How a farmer's payment is worked out">
+                  <span class="label">how-it-works.map</span>
+                  <div class="node"><b data-i18n="ms.g1h">Milk collection</b><small data-i18n="ms.g1">volume &amp; quality per farmer</small></div>
+                  <div class="edge" data-i18n="ms.d1">&#9660; quality sets the price per litre</div>
+                  <div class="node"><b data-i18n="ms.g2h">50+ report forms</b><small data-i18n="ms.g2">purchasing &amp; quality figures</small></div>
+                  <div class="edge" data-i18n="ms.d2">&#9660; amounts added up per farmer, per payment cycle</div>
+                  <div class="node"><b data-i18n="ms.g3h">Payment totals</b><small data-i18n="ms.g3">checked by accountants on screen</small></div>
+                  <div class="edge" data-i18n="ms.d3">&#9660; exported as a CSV transfer order</div>
+                  <div class="node end"><b data-i18n="ms.g4h">Bank</b><small data-i18n="ms.g4">pays 2,500+ farmers</small></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="win mission r">
+            <div class="win-bar"><span class="lvl"><i>M-06</i><span data-i18n="ms.k6">APPROVALS</span></span><span class="status clear" data-i18n="ms.clear">&#9733; CLEAR</span></div>
+            <div class="win-body">
+              <div class="m-head"><span class="px-ico" data-px="badge"></span><div><h3 data-i18n="ms.h6">Payment request approval web app</h3><span class="label" data-i18n="ms.role6">MY ROLE: full stack developer · SQL to web pages</span></div></div>
+              <div class="loot">
+                <div data-i18n="ms.l6a"><b>20+</b><small>report forms in the system</small></div>
+                <div data-i18n="ms.l6b"><b>20+</b><small>functions in the system</small></div>
+              </div>
+              <span class="label top" data-i18n="ms.boss">&gt; BOSS</span>
+              <p data-i18n="ms.b6">A steel manufacturer ran its approval system as a desktop (WinForms) application covering warehouse, material receipts and payments, staff, and spending totals by request type. The office departments needed to see and approve payment requests on the web.</p>
+              <span class="label top" data-i18n="ms.strat">&gt; STRATEGY</span>
+              <ul class="px-list" data-i18n="ms.s6">
+                <li>Built the web app where office staff view payment requests, check their status and approve them.</li>
+                <li>Wrote the whole stack myself: SQL Server functions, stored procedures and views, a separate web API, and every web page.</li>
+                <li>The web app shares its database with the desktop system.</li>
+                <li>Also built several data-entry forms in the main desktop system.</li>
+              </ul>
+              <div class="tags"><span class="tag hot">SQL Server</span><span class="tag">Web API</span><span class="tag">HTML / CSS</span><span class="tag">WinForms</span></div>
+            </div>
+          </article>
+
         </div>
-        <div class="note ms-note r" data-i18n="ms.note"><span class="label">SAVE FILE NOTE</span>Client work for Japanese customers, so no screenshots. I led all four missions from zero to go-live. Delivered 3 enterprise and 2 internal systems serving 400 corporate customers and 7,000+ users. Client names and internal tool names stay private.</div>
+        <div class="note ms-note r" data-i18n="ms.note"><span class="label">SAVE FILE NOTE</span>Client work, mostly for Japanese customers, so no screenshots. I led M-01 to M-04 from zero to go-live; M-05 and M-06 are earlier systems I worked on as a developer. In total I have delivered 5 enterprise and 2 internal systems; those at my current company serve 400 corporate customers and 7,000+ users. Client names and internal tool names stay private.</div>
       </div>
     </section>
 
@@ -907,26 +959,15 @@
             <div class="win-body tags">
               <span class="tag">Technical Leadership</span><span class="tag">Engineering Team Management</span>
               <span class="tag">Agile Project Delivery</span><span class="tag">Stakeholder Management</span>
-              <span class="tag">Technical Mentoring</span><span class="tag">Resource Planning</span>
-              <span class="tag">Software Quality Governance</span><span class="tag">Risk Management</span>
+              <span class="tag">Technical Mentoring</span><span class="tag">Release Management</span>
             </div>
           </div>
           <div class="win r">
             <div class="win-bar"><span>architecture.exe</span><span class="ctrl"><span>_</span><span>x</span></span></div>
             <div class="win-body tags">
-              <span class="tag">Solution Architecture</span><span class="tag">System Architecture</span>
-              <span class="tag">Database Design</span><span class="tag">Cloud Architecture</span>
-              <span class="tag">UI/UX Design</span><span class="tag">Scalability Planning</span>
-              <span class="tag">System Integration Design</span><span class="tag">Performance Engineering</span>
-            </div>
-          </div>
-          <div class="win r">
-            <div class="win-bar"><span>expertise.exe</span><span class="ctrl"><span>_</span><span>x</span></span></div>
-            <div class="win-body tags">
-              <span class="tag hot">C#</span><span class="tag hot">.NET Framework</span><span class="tag hot">.NET Core</span>
-              <span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span>
-              <span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">Oracle</span>
-              <span class="tag hot">AWS &amp; GCP Services</span><span class="tag">Firebase Realtime Database</span><span class="tag">Google Workspace</span>
+              <span class="tag">Solution Architecture</span><span class="tag">Cloud Architecture (AWS)</span>
+              <span class="tag">Database Design</span><span class="tag">System Integration Design</span>
+              <span class="tag">Scalability Planning</span><span class="tag">Performance Tuning</span>
             </div>
           </div>
         </div>
@@ -934,11 +975,13 @@
         <div class="win inv r">
           <div class="win-bar dark"><span data-i18n="sk.inv">inventory.txt — TECHNICAL SKILLS</span><span class="ctrl"><span>_</span><span>□</span><span>x</span></span></div>
           <div class="win-body">
-            <div class="inv-row"><span class="k" data-i18n="sk.lang">LANGUAGES</span><div class="tags"><span class="tag">C#</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span></div></div>
-            <div class="inv-row"><span class="k" data-i18n="sk.be">BACKEND</span><div class="tags"><span class="tag">.NET Framework</span><span class="tag">.NET Core</span><span class="tag">Node.js</span></div></div>
-            <div class="inv-row"><span class="k" data-i18n="sk.fe">FRONTEND</span><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
-            <div class="inv-row"><span class="k" data-i18n="sk.db">DATABASE</span><div class="tags"><span class="tag">SQL Server</span><span class="tag">MySQL</span><span class="tag">Oracle</span></div></div>
-            <div class="inv-row"><span class="k" data-i18n="sk.cloud">CLOUD</span><div class="tags"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Infra Design</span><span class="tag">System Design</span><span class="tag">Monitoring</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.lang">LANGUAGES</span><div class="tags"><span class="tag hot">C#</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">SQL / PL/SQL</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.be">BACKEND</span><div class="tags"><span class="tag hot">ASP.NET Core</span><span class="tag">.NET Framework (Web API)</span><span class="tag">Entity Framework Core</span><span class="tag">Dapper</span><span class="tag">Node.js</span><span class="tag">Google Workspace APIs</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.fe">FRONTEND</span><div class="tags"><span class="tag hot">Angular</span><span class="tag">RxJS</span><span class="tag">PrimeNG</span><span class="tag">DevExtreme</span><span class="tag">HTML</span><span class="tag">SCSS</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.db">DATABASE</span><div class="tags"><span class="tag">Oracle</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">DynamoDB</span><span class="tag">Firebase Realtime Database</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.aws">AWS ARCHITECTURE</span><div class="tags"><span class="tag">Lambda</span><span class="tag">API Gateway</span><span class="tag">ECS Fargate</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">SQS</span><span class="tag">Step Functions</span><span class="tag">CloudWatch</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.cicd">CI/CD &amp; IaC</span><div class="tags"><span class="tag">CodePipeline</span><span class="tag">CDK</span><span class="tag">CloudFormation</span><span class="tag">Docker</span></div></div>
+            <div class="inv-row"><span class="k" data-i18n="sk.proc">PROCESS</span><div class="tags"><span class="tag">Agile (monthly release)</span><span class="tag">Code Review</span><span class="tag">Release Branching</span><span class="tag">Git</span></div></div>
           </div>
         </div>
       </div>
@@ -1041,26 +1084,26 @@
       'exp.d2': '2018年9月 → 2020年2月', 'exp.d1': '2017年6月 → 2018年7月',
       'exp.j5': 'チームリーダー', 'exp.o5': 'Care Connect Vietnam · ホーチミン市',
       'exp.resp': '&gt; 担当業務', 'exp.key': '&gt; 主な実績',
-      'exp.l5': '<li>15名のエンジニアチーム（開発11名＋QA4名）をリード</li><li>2024年より計画立案・タスク配分・納品まで一貫して担当</li><li>自社Webプロダクトの開発成果物の大半を主担当として統括</li><li>技術アーキテクチャと開発戦略の責任者</li><li>インフラおよびデプロイ構成の設計</li><li>アーキテクチャレビュー・コードレビューの実施</li><li>日本のステークホルダーと直接連携</li><li>エンジニアの育成・メンタリング</li>',
+      'exp.l5': '<li>15名のエンジニアチーム（開発11名＋QA4名）をリード</li><li>自社Webプロダクトの大半について、計画立案・タスク配分・納品までを一貫して担当（月次リリース）</li><li>技術アーキテクチャの責任者として、インフラ設計とコードをレビュー</li><li>日本のステークホルダーと直接連携し、エンジニアの育成も担当</li>',
       'exp.w1': 'ローカルのデータ処理をクラウドのデータパイプラインへ移行し、処理時間を<b>1時間から5分</b>に短縮',
       'exp.w2': '<b>法人顧客400社・ユーザー7,000名以上</b>向けのシステムを設計',
       'exp.w3': 'システム性能を最適化し、リアルタイム介護プラットフォーム（M-01）のAWSインフラの月額コストを<b>87%以上削減（$800 → $100/月）</b>',
       'exp.w4': '<b>企業向けシステム3件・社内システム2件</b>をリリース',
       'exp.j4': '業務設計 / ソリューションデザイナー', 'exp.o4': 'Care Connect Japan · 日本（正社員として10か月間勤務）',
-      'exp.l4': '<li>日本のステークホルダーと開発チームの橋渡し</li><li>要件定義の品質を向上</li><li>コミュニケーションを効率化</li><li>開発の手戻りを削減</li>',
+      'exp.l4': '<li>日本側の業務部門とベトナムの開発チームの橋渡しを担当</li><li>業務上の要望を、開発チームが実装できる仕様に整理</li><li>主な担当プロダクトはデータ処理のクラウド移行（M-02）。対象範囲を定義し、処理速度の目標をお客様と合意</li>',
       'exp.j3': 'シニアフルスタックエンジニア', 'exp.o3': 'Care Connect Vietnam · ホーチミン市',
-      'exp.l3': '<li>2021年末よりサブリーダーを担当</li><li>重要な業務機能の開発を主導</li><li>WinFormsからWebへの移行に参画</li><li>データベースのパフォーマンスを改善</li><li>レガシーシステムのモダナイズ</li>',
+      'exp.l3': '<li>2021年末よりサブリーダーを担当</li><li>中核となる業務機能の開発を主導</li><li>WinFormsシステムのWeb化に参画</li><li>データベースのクエリをチューニングし、パフォーマンスを改善</li>',
       'exp.j2': 'フルスタックエンジニア', 'exp.o2': 'FPT Information System · ホーチミン市',
-      'exp.l2': '<li>企業向け決済モジュールの開発</li><li>本番リリースの支援</li><li>本番障害の削減</li>',
+      'exp.l2': '<li>多国籍乳業メーカー向け乳代精算システムの精算モジュールと酪農家向けWebポータルを開発（M-05）</li><li>鉄鋼メーカー向けに、支払申請を閲覧・承認するWebアプリをSQLから画面まで開発（M-06）</li><li>企業向けソリューション提案書の作成に参加</li>',
       'exp.j1': 'フロントエンドエンジニア', 'exp.o1': 'フリーランス · マカオのクライアント',
       'exp.l1': '<li>Webサイト・ランディングページの制作</li><li>API連携の構築</li><li>業務自動化ツールの開発</li>',
       'ms.title': 'ミッションコンプリート',
-      'ms.intro': '以下4件のプロジェクトでは、立ち上げから本番リリースまでを主導しました。',
+      'ms.intro': '立ち上げから本番リリースまでを主導した4件のプロジェクトと、それ以前に開発者として担当した2件を紹介します。',
       'ms.role': '担当フェーズ：立ち上げ〜本番リリース',
       'ms.role1': '担当フェーズ：立ち上げ〜本番リリース（現在は月次リリースを統括）',
       'ms.clear': '&#9733; クリア', 'ms.wip': '&#9654; 進行中',
       'ms.boss': '&gt; 課題', 'ms.strat': '&gt; 取り組み',
-      'ms.k1': 'フラッグシップ · ヘルスケア',
+      'ms.k1': 'リアルタイムケア',
       'ms.h1': '介護施設向けリアルタイムケアプラットフォーム',
       'ms.l1a': '<b>-87%</b><small>月額クラウド費用 · $800 → $100</small>',
       'ms.l1b': '<b>15万台 → 50万台</b><small>現在の対応規模 → 目標</small>',
@@ -1073,30 +1116,49 @@
       'ms.f3h': 'リアルタイム接続', 'ms.f3': 'オンラインの施設を把握',
       'ms.e3': '&#9660; 端末が最新データを取得',
       'ms.f4h': 'スタッフの端末 · 15万台に対応', 'ms.f4': '目標50万台',
-      'ms.k2': '業務 · データ',
+      'ms.k2': 'データ処理',
       'ms.h2': 'データ処理のクラウド移行',
       'ms.l2a': '<b>1h → 5min</b><small>処理時間</small>', 'ms.l2b': '<b>数百万件</b><small>1回あたりの処理件数</small>',
       'ms.b2': '拠点・請求データをローカルのパソコンで処理しており、1回の処理に1時間かかっていました。データ量も数万件から数百万件へと増え続けていました。',
       'ms.s2': '<li>クラウド移行の対象範囲を定義</li><li>お客様と処理速度の目標を合意し、月次請求を一度も止めない切り替えを計画</li><li>処理結果はお客様がいつでも確認できるダッシュボードに表示</li>',
-      'ms.k3': '教育',
+      'ms.k3': 'オンライン授業',
       'ms.h3': 'Google Workspaceによるオンライン授業',
       'ms.l3a': '<b>300+</b><small>ユーザー</small>',
       'ms.b3': 'ある専門学校では、出欠確認は点呼で行い、授業の録画も手作業で管理していました。',
       'ms.s3': '<li>学校のシステムとGoogle Workspace・Google Meetの連携を提案し、要件定義からリリースまでを推進</li><li>点呼に代わり、出欠を半自動で記録</li><li>授業の録画を自動で保存・保管</li>',
-      'ms.k4': '新規プロダクト',
+      'ms.k4': '予約',
       'ms.h4': 'ワークスペース予約プラットフォーム',
       'ms.l4a': '<b>7</b><small>チームメンバー</small>', 'ms.l4b': '<b>DAY 1</b><small>AIを活用した働き方</small>',
       'ms.b4': 'シェアワークスペース向けの新しい予約プロダクト。チームもインフラもプロセスもまだない、ゼロからのスタートでした。',
       'ms.s4': '<li>開発リードを立て、その下に開発者4名・テスター2名・デザイナー1名のチームを編成</li><li>ロードマップ、見積もり、仕様レビューをお客様とリリースまで担当</li><li>初日からインフラとAIを活用した働き方を整え、手作業を減らしてチームが素早く進める体制に</li>',
-      'ms.note': '<span class="label">セーブデータのメモ</span>日本のお客様向けの案件のため、画面は公開していません。法人顧客400社・ユーザー7,000名以上に向けて、企業向けシステム3件・社内システム2件をリリースしました。お客様名や社内ツール名は非公開です。',
-      'exp.ach': '&gt; 実績',
+      'ms.k5': '乳代精算',
+      'ms.h5': '酪農家向け乳代精算システム',
+      'ms.role5': '担当範囲：精算モジュール・酪農家向けポータルの開発',
+      'ms.l5a': '<b>2,500+</b><small>対象の酪農家</small>', 'ms.l5b': '<b>50+</b><small>帳票の種類</small>',
+      'ms.b5': '多国籍の乳業メーカーが、2,500名以上の酪農家から生乳を買い取っています。酪農家への支払額は、出荷量と品質検査の結果（1リットルあたりの単価に反映）で決まり、その根拠となる数値は50種類以上の帳票に分かれていました。',
+      'ms.s5': '<li>精算モジュールを開発。各帳票の金額を酪農家ごとに集計し、1か月・3か月・6か月の精算サイクルに対応</li><li>経理担当者が画面で合計額を確認したうえで、銀行向けの振込依頼をCSVファイルとして出力</li><li>酪農家が自分に関する帳票を確認できるWebポータルを開発</li><li>要件確定後に参画して本番リリースまで担当し、リリース後は保守チームを支援</li>',
+      'ms.g1h': '集乳', 'ms.g1': '酪農家ごとの出荷量と品質',
+      'ms.d1': '&#9660; 品質に応じて1リットルあたりの単価を決定',
+      'ms.g2h': '50種類以上の帳票', 'ms.g2': '買取・品質に関する数値',
+      'ms.d2': '&#9660; 酪農家ごと・精算サイクルごとに金額を集計',
+      'ms.g3h': '支払額の合計', 'ms.g3': '経理担当者が画面で確認',
+      'ms.d3': '&#9660; 振込依頼をCSVファイルで出力',
+      'ms.g4h': '銀行', 'ms.g4': '2,500名以上の酪農家へ振込',
+      'ms.k6': '承認ワークフロー',
+      'ms.h6': '支払申請の承認Webアプリ',
+      'ms.role6': '担当範囲：SQLから画面までフルスタックで開発',
+      'ms.l6a': '<b>20+</b><small>システムの帳票</small>', 'ms.l6b': '<b>20+</b><small>システムの機能</small>',
+      'ms.b6': 'ある鉄鋼メーカーの承認システムは、デスクトップ（WinForms）アプリとして運用されており、在庫管理、原材料の入出金管理、従業員管理、申請種別ごとの金額集計などを備えていました。事務部門では、支払申請をWeb上で確認・承認できるようにする必要がありました。',
+      'ms.s6': '<li>事務部門の担当者が支払申請を閲覧し、状況を確認して承認できるWebアプリを開発</li><li>SQL Serverの関数・ストアドプロシージャ・ビュー、専用のWeb API、Web画面まで、すべて一人で実装</li><li>データベースはデスクトップシステムと共用</li><li>基幹のデスクトップシステムでも、データ入力画面を複数担当</li>',
+      'ms.note': '<span class="label">セーブデータのメモ</span>お客様向けの案件のため、画面は公開していません。M-05・M-06は、それ以前に開発者として担当した案件です。これまでに企業向けシステム5件・社内システム2件をリリースし、現職のシステムは法人顧客400社・ユーザー7,000名以上に利用されています。お客様名や社内ツール名は非公開です。',
+      'exp.ach': '&gt; 主な業務',
       'hl.title': '主な実績',
       'hl.h1': 'ソリューションアーキテクチャ', 'hl.p1': 'AWSでのクラウドネイティブなアーキテクチャ設計、技術スタック選定の主導、スケーラブルな企業向けシステムの設計。',
       'hl.h2': 'データベースアーキテクチャ', 'hl.p2': 'ヘルスケア領域のデータモデル設計、数百万件規模のデータベース最適化、クエリ性能チューニングによる実行時間の短縮。',
       'hl.h3': '開発標準', 'hl.p3': 'コーディング規約の策定、レビュープロセスの定義、ソフトウェア品質ガバナンスの向上。',
       'hl.h4': '本番運用', 'hl.p4': '根本原因分析の主導、本番障害対応、信頼性向上と監視の戦略づくり。',
       'sk.title': 'スキルツリー', 'sk.inv': 'inventory.txt — 技術スキル',
-      'sk.lang': '言語', 'sk.be': 'バックエンド', 'sk.fe': 'フロントエンド', 'sk.db': 'データベース', 'sk.cloud': 'クラウド',
+      'sk.lang': '言語', 'sk.be': 'バックエンド', 'sk.fe': 'フロントエンド', 'sk.db': 'データベース', 'sk.aws': 'AWSアーキテクチャ', 'sk.cicd': 'CI/CD・IaC', 'sk.proc': '開発プロセス',
       'cr.title': '資格・アイテム',
       'cr.saa': '<b>AWS認定 ソリューションアーキテクト</b><span>アソシエイト</span>',
       'cr.ccp': '<b>AWS認定 クラウドプラクティショナー</b>',
@@ -1135,27 +1197,27 @@
       'exp.d5': 'T1/2024 → NAY', 'exp.d4': 'T3/2023 → T1/2024', 'exp.d3': 'T3/2020 → T3/2023',
       'exp.d2': 'T9/2018 → T2/2020', 'exp.d1': 'T6/2017 → T7/2018',
       'exp.j5': 'Trưởng nhóm', 'exp.o5': 'Care Connect Vietnam · TP. Hồ Chí Minh',
-      'exp.resp': '&gt; TRÁCH NHIỆM', 'exp.key': '&gt; THÀNH TÍCH CHÍNH', 'exp.ach': '&gt; THÀNH TÍCH',
-      'exp.l5': '<li>Dẫn dắt đội 15 kỹ sư (11 Dev + 4 QA)</li><li>Toàn quyền dự án từ 2024: lập kế hoạch, phân bổ task và bàn giao</li><li>Chịu trách nhiệm chính về đầu ra của phần lớn sản phẩm web của công ty</li><li>Chịu trách nhiệm kiến trúc kỹ thuật và chiến lược phát triển</li><li>Thiết kế hạ tầng và kiến trúc triển khai</li><li>Review kiến trúc và review code</li><li>Làm việc trực tiếp với các bên liên quan phía Nhật</li><li>Kèm cặp, đào tạo đội ngũ kỹ sư</li>',
+      'exp.resp': '&gt; TRÁCH NHIỆM', 'exp.key': '&gt; THÀNH TÍCH CHÍNH', 'exp.ach': '&gt; CÔNG VIỆC CHÍNH',
+      'exp.l5': '<li>Dẫn dắt đội 15 kỹ sư (11 Dev + 4 QA)</li><li>Chịu trách nhiệm lập kế hoạch, phân bổ task và bàn giao cho phần lớn sản phẩm web của công ty, phát hành hằng tháng</li><li>Chịu trách nhiệm kiến trúc kỹ thuật; review thiết kế hạ tầng và code</li><li>Làm việc trực tiếp với các bên liên quan phía Nhật và kèm cặp đội ngũ kỹ sư</li>',
       'exp.w1': 'Rút thời gian xử lý từ <b>1 giờ xuống 5 phút</b> nhờ chuyển việc xử lý dữ liệu từ máy cục bộ lên data pipeline trên cloud',
       'exp.w2': 'Thiết kế hệ thống cho <b>400 khách hàng doanh nghiệp và hơn 7.000 người dùng</b>',
       'exp.w3': 'Tối ưu hiệu năng hệ thống và giảm <b>hơn 87% chi phí hạ tầng AWS hằng tháng của nền tảng chăm sóc thời gian thực M-01 ($800 → $100/tháng)</b>',
       'exp.w4': 'Bàn giao <b>3 hệ thống doanh nghiệp và 2 hệ thống nội bộ</b>',
       'exp.j4': 'Thiết kế nghiệp vụ / Thiết kế giải pháp', 'exp.o4': 'Care Connect Japan · Nhật Bản (nhân viên chính thức, 10 tháng)',
-      'exp.l4': '<li>Làm cầu nối giữa các bên liên quan phía Nhật và đội phát triển</li><li>Nâng cao chất lượng yêu cầu</li><li>Tăng hiệu quả giao tiếp</li><li>Giảm việc phải làm lại trong phát triển</li>',
+      'exp.l4': '<li>Làm việc tại Nhật, là cầu nối giữa bộ phận nghiệp vụ và đội phát triển ở Việt Nam</li><li>Chuyển yêu cầu nghiệp vụ thành đặc tả để đội phát triển triển khai</li><li>Sản phẩm chính: chuyển xử lý dữ liệu lên cloud (M-02), xác định phạm vi và thống nhất mục tiêu tốc độ với khách hàng</li>',
       'exp.j3': 'Lập trình viên Full Stack cấp cao', 'exp.o3': 'Care Connect Vietnam · TP. Hồ Chí Minh',
-      'exp.l3': '<li>Sub-lead từ cuối 2021</li><li>Dẫn dắt phát triển các tính năng nghiệp vụ quan trọng</li><li>Tham gia chuyển đổi từ WinForms sang Web</li><li>Cải thiện hiệu năng cơ sở dữ liệu</li><li>Hiện đại hóa hệ thống cũ</li>',
+      'exp.l3': '<li>Sub-lead từ cuối 2021</li><li>Dẫn dắt phát triển các tính năng nghiệp vụ cốt lõi</li><li>Tham gia chuyển hệ thống WinForms sang web</li><li>Tối ưu truy vấn cơ sở dữ liệu để cải thiện hiệu năng</li>',
       'exp.j2': 'Lập trình viên Full Stack', 'exp.o2': 'FPT Information System · TP. Hồ Chí Minh',
-      'exp.l2': '<li>Phát triển module thanh toán cho doanh nghiệp</li><li>Hỗ trợ triển khai lên môi trường production</li><li>Giảm sự cố production</li>',
+      'exp.l2': '<li>Xây module tính tiền và web portal nông dân của hệ thống thanh toán tiền sữa cho một tập đoàn sữa đa quốc gia (M-05)</li><li>Xây web app xem và duyệt đề nghị thanh toán cho một công ty thép, làm từ lớp SQL đến các trang web (M-06)</li><li>Tham gia làm proposal giải pháp cho khách hàng doanh nghiệp</li>',
       'exp.j1': 'Lập trình viên Frontend', 'exp.o1': 'Freelancer · Khách hàng Macau',
       'exp.l1': '<li>Làm website và landing page</li><li>Xây dựng tích hợp API</li><li>Phát triển giải pháp tự động hóa</li>',
       'ms.title': 'NHIỆM VỤ HOÀN THÀNH',
-      'ms.intro': 'Bốn dự án, một người chịu trách nhiệm: tôi dẫn dắt từng dự án từ trang giấy trắng đến go-live.',
+      'ms.intro': 'Bốn dự án tôi dẫn dắt từ trang giấy trắng đến go-live, và hai hệ thống trước đó tôi tham gia xây dựng với vai trò lập trình viên.',
       'ms.role': 'VAI TRÒ: dẫn dắt từ 0 → go-live',
       'ms.role1': 'VAI TRÒ: dẫn dắt từ 0 → go-live, vẫn đang dẫn dắt các bản phát hành hằng tháng',
       'ms.clear': '&#9733; HOÀN THÀNH', 'ms.wip': '&#9654; ĐANG TRIỂN KHAI',
       'ms.boss': '&gt; THỬ THÁCH', 'ms.strat': '&gt; CHIẾN LƯỢC',
-      'ms.k1': 'DỰ ÁN CHỦ LỰC · Y TẾ',
+      'ms.k1': 'CHĂM SÓC REAL-TIME',
       'ms.h1': 'Nền tảng chăm sóc thời gian thực cho viện dưỡng lão',
       'ms.l1a': '<b>-87%</b><small>chi phí cloud hằng tháng · $800 → $100</small>',
       'ms.l1b': '<b>150k → 500k</b><small>quy mô thiết bị đã xây dựng → mục tiêu</small>',
@@ -1168,29 +1230,48 @@
       'ms.f3h': 'Kết nối trực tiếp', 'ms.f3': 'biết cơ sở nào đang online',
       'ms.e3': '&#9660; thiết bị tự lấy dữ liệu mới nhất',
       'ms.f4h': 'Thiết bị nhân viên · xây dựng cho 150k', 'ms.f4': 'mục tiêu 500k',
-      'ms.k2': 'VẬN HÀNH · DỮ LIỆU',
+      'ms.k2': 'XỬ LÝ DỮ LIỆU',
       'ms.h2': 'Chuyển xử lý dữ liệu lên cloud',
       'ms.l2a': '<b>1h → 5min</b><small>thời gian xử lý</small>', 'ms.l2b': '<b>HÀNG TRIỆU</b><small>bản ghi mỗi lần chạy</small>',
       'ms.b2': 'Dữ liệu văn phòng và thanh toán được xử lý trên máy cục bộ. Mỗi lần chạy mất một giờ, trong khi khối lượng dữ liệu tăng liên tục từ vài chục nghìn lên hàng triệu bản ghi.',
       'ms.s2': '<li>Xác định phạm vi chuyển việc xử lý lên cloud</li><li>Thống nhất mục tiêu tốc độ với khách hàng và lên kế hoạch chuyển đổi để việc tính phí hằng tháng không bị gián đoạn</li><li>Kết quả hiển thị trên dashboard để khách hàng xem bất cứ lúc nào</li>',
-      'ms.k3': 'GIÁO DỤC',
+      'ms.k3': 'LỚP HỌC TRỰC TUYẾN',
       'ms.h3': 'Lớp học trực tuyến với Google Workspace',
       'ms.l3a': '<b>300+</b><small>người dùng</small>',
       'ms.b3': 'Một trường cao đẳng vẫn điểm danh bằng cách gọi tên và quản lý video bài giảng thủ công.',
       'ms.s3': '<li>Đề xuất kết nối hệ thống của trường với Google Workspace và Google Meet, dẫn dắt từ khâu lấy yêu cầu đến bàn giao</li><li>Điểm danh bán tự động thay cho gọi tên</li><li>Video bài giảng được lưu trữ tự động</li>',
-      'ms.k4': 'SẢN PHẨM MỚI',
+      'ms.k4': 'ĐẶT CHỖ',
       'ms.h4': 'Nền tảng đặt chỗ không gian làm việc',
       'ms.l4a': '<b>7</b><small>thành viên</small>', 'ms.l4b': '<b>NGÀY 1</b><small>có AI hỗ trợ</small>',
       'ms.b4': 'Một sản phẩm đặt chỗ mới cho không gian làm việc chung, bắt đầu từ con số không: chưa có đội, chưa có hạ tầng, chưa có quy trình.',
       'ms.s4': '<li>Xây dựng đội gồm 4 lập trình viên, 2 tester và 1 designer dưới một dev lead</li><li>Chịu trách nhiệm lộ trình, ước lượng và review đặc tả với khách hàng đến khi ra mắt</li><li>Thiết lập hạ tầng và cách làm việc có AI hỗ trợ ngay từ ngày đầu, giúp đội đi nhanh và bớt thao tác thủ công</li>',
-      'ms.note': '<span class="label">GHI CHÚ SAVE FILE</span>Dự án cho khách hàng Nhật Bản nên không đăng ảnh chụp màn hình. Tôi dẫn dắt cả 4 dự án từ con số 0 đến go-live. Đã bàn giao 3 hệ thống doanh nghiệp và 2 hệ thống nội bộ, phục vụ 400 khách hàng doanh nghiệp và hơn 7.000 người dùng. Tên khách hàng và tên công cụ nội bộ được giữ kín.',
+      'ms.k5': 'THANH TOÁN',
+      'ms.h5': 'Hệ thống thanh toán tiền sữa cho nông dân',
+      'ms.role5': 'VAI TRÒ: lập trình viên · module tính tiền &amp; portal nông dân',
+      'ms.l5a': '<b>2.500+</b><small>nông dân</small>', 'ms.l5b': '<b>50+</b><small>form báo cáo</small>',
+      'ms.b5': 'Một tập đoàn sữa đa quốc gia thu mua sữa của hơn 2.500 nông dân. Số tiền trả cho mỗi nông dân phụ thuộc vào sản lượng giao và chất lượng sữa đo được (chất lượng quyết định giá mỗi lít), còn số liệu làm căn cứ thì nằm rải rác trên hơn 50 form báo cáo.',
+      'ms.s5': '<li>Xây module tính tiền: cộng số tiền từ các form báo cáo thành một số tổng cho từng nông dân, theo kỳ thanh toán 1, 3 hoặc 6 tháng</li><li>Kế toán kiểm tra số tổng trên màn hình, sau đó hệ thống xuất lệnh chuyển tiền thành file CSV gửi ngân hàng</li><li>Xây web portal để mỗi nông dân tự xem các báo cáo liên quan đến mình</li><li>Tham gia sau khi chốt yêu cầu, làm đến go-live, sau đó hỗ trợ đội bảo trì</li>',
+      'ms.g1h': 'Thu mua sữa', 'ms.g1': 'sản lượng &amp; chất lượng của từng nông dân',
+      'ms.d1': '&#9660; chất lượng quyết định giá mỗi lít',
+      'ms.g2h': 'Hơn 50 form báo cáo', 'ms.g2': 'số liệu thu mua &amp; chất lượng',
+      'ms.d2': '&#9660; cộng tiền theo từng nông dân, từng kỳ thanh toán',
+      'ms.g3h': 'Số tổng thanh toán', 'ms.g3': 'kế toán kiểm tra trên màn hình',
+      'ms.d3': '&#9660; xuất lệnh chuyển tiền dạng file CSV',
+      'ms.g4h': 'Ngân hàng', 'ms.g4': 'chuyển tiền cho hơn 2.500 nông dân',
+      'ms.k6': 'PHÊ DUYỆT',
+      'ms.h6': 'Web app duyệt đề nghị thanh toán',
+      'ms.role6': 'VAI TRÒ: lập trình viên full stack · từ SQL đến trang web',
+      'ms.l6a': '<b>20+</b><small>form báo cáo của hệ thống</small>', 'ms.l6b': '<b>20+</b><small>chức năng của hệ thống</small>',
+      'ms.b6': 'Một công ty thép vận hành hệ thống phê duyệt dưới dạng ứng dụng desktop (WinForms), gồm quản lý kho, quản lý thu chi nguyên vật liệu, quản lý nhân viên và thống kê số tiền theo từng loại đề nghị. Khối văn phòng cần xem và duyệt đề nghị thanh toán ngay trên web.',
+      'ms.s6': '<li>Xây web app để khối văn phòng xem đề nghị thanh toán, kiểm tra trạng thái và duyệt</li><li>Tự làm toàn bộ: function, stored procedure và view trên SQL Server, web API riêng và tất cả trang web</li><li>Web app dùng chung database với hệ thống desktop</li><li>Làm thêm một số form nhập liệu của hệ thống desktop chính</li>',
+      'ms.note': '<span class="label">GHI CHÚ SAVE FILE</span>Dự án làm cho khách hàng, phần lớn là khách hàng Nhật Bản, nên không đăng ảnh chụp màn hình. Tôi dẫn dắt M-01 đến M-04 từ con số 0 đến go-live; M-05 và M-06 là hai hệ thống trước đó tôi tham gia với vai trò lập trình viên. Tổng cộng tôi đã bàn giao 5 hệ thống doanh nghiệp và 2 hệ thống nội bộ; các hệ thống ở công ty hiện tại phục vụ 400 khách hàng doanh nghiệp và hơn 7.000 người dùng. Tên khách hàng và tên công cụ nội bộ được giữ kín.',
       'hl.title': 'THÀNH TÍCH NỔI BẬT',
       'hl.h1': 'Kiến trúc giải pháp', 'hl.p1': 'Thiết kế kiến trúc cloud-native trên AWS, dẫn dắt việc chọn công nghệ và thiết kế hệ thống doanh nghiệp dễ mở rộng.',
       'hl.h2': 'Kiến trúc cơ sở dữ liệu', 'hl.p2': 'Thiết kế mô hình dữ liệu ngành y tế, tối ưu cơ sở dữ liệu lớn hàng triệu bản ghi, chuyên tối ưu hiệu năng truy vấn và thời gian thực thi.',
       'hl.h3': 'Tiêu chuẩn kỹ thuật', 'hl.p3': 'Xây dựng chuẩn viết code, định nghĩa quy trình review và nâng cao quản trị chất lượng phần mềm.',
       'hl.h4': 'Vận hành production', 'hl.p4': 'Dẫn dắt phân tích nguyên nhân gốc, xử lý sự cố production, xây dựng chiến lược giám sát và độ tin cậy.',
       'sk.title': 'CÂY KỸ NĂNG', 'sk.inv': 'inventory.txt — KỸ NĂNG KỸ THUẬT',
-      'sk.lang': 'NGÔN NGỮ', 'sk.be': 'BACKEND', 'sk.fe': 'FRONTEND', 'sk.db': 'CƠ SỞ DỮ LIỆU', 'sk.cloud': 'CLOUD',
+      'sk.lang': 'NGÔN NGỮ', 'sk.be': 'BACKEND', 'sk.fe': 'FRONTEND', 'sk.db': 'CƠ SỞ DỮ LIỆU', 'sk.aws': 'KIẾN TRÚC AWS', 'sk.cicd': 'CI/CD &amp; IaC', 'sk.proc': 'QUY TRÌNH',
       'cr.title': 'HUY HIỆU &amp; VẬT PHẨM',
       'cr.edu': '<b>HUTECH</b><span>Đại học Công nghệ TP. Hồ Chí Minh<br>Cử nhân Công nghệ Thông tin<br>Chuyên ngành: Hệ thống Thông tin<br>Tốt nghiệp 2017</span>',
       'cr.vi': '<b>Tiếng Việt</b><small>Bản ngữ</small>',
@@ -1210,12 +1291,11 @@
       'Infrastructure Planning': 'インフラ設計', 'Technical Governance': '技術ガバナンス', 'Quality Assurance': '品質保証',
       'Stakeholder Management': 'ステークホルダー管理', 'Technical Leadership': '技術リーダーシップ',
       'Engineering Team Management': '開発チームマネジメント', 'Agile Project Delivery': 'アジャイル開発の推進',
-      'Technical Mentoring': '技術メンタリング', 'Resource Planning': 'リソース計画',
-      'Software Quality Governance': 'ソフトウェア品質ガバナンス', 'Risk Management': 'リスク管理',
-      'System Architecture': 'システムアーキテクチャ', 'Cloud Architecture': 'クラウドアーキテクチャ',
+      'Technical Mentoring': '技術メンタリング', 'Release Management': 'リリース管理',
+      'Risk Management': 'リスク管理', 'Cloud Architecture (AWS)': 'クラウドアーキテクチャ（AWS）',
       'Scalability Planning': 'スケーラビリティ設計', 'System Integration Design': 'システム連携設計',
-      'Performance Engineering': 'パフォーマンスエンジニアリング', 'AWS & GCP Services': 'AWS・GCPサービス',
-      'Infra Design': 'インフラ設計', 'System Design': 'システム設計', 'Monitoring': '監視',
+      'Performance Tuning': 'パフォーマンスチューニング', 'Agile (monthly release)': 'アジャイル（月次リリース）',
+      'Code Review': 'コードレビュー', 'Release Branching': 'リリースブランチ運用',
       'Cost Optimization': 'コスト最適化', 'Release Planning': 'リリース計画', 'Scope Planning': 'スコープ定義',
       'Cloud Migration': 'クラウド移行', 'Solution Proposal': 'ソリューション提案', 'Process Automation': '業務の自動化',
       'Team Building': 'チームづくり', 'Roadmap Planning': 'ロードマップ策定'
@@ -1227,12 +1307,11 @@
       'Infrastructure Planning': 'Hoạch định hạ tầng', 'Technical Governance': 'Quản trị kỹ thuật', 'Quality Assurance': 'Đảm bảo chất lượng',
       'Stakeholder Management': 'Quản lý các bên liên quan', 'Technical Leadership': 'Lãnh đạo kỹ thuật',
       'Engineering Team Management': 'Quản lý đội kỹ sư', 'Agile Project Delivery': 'Triển khai dự án Agile',
-      'Technical Mentoring': 'Kèm cặp kỹ thuật', 'Resource Planning': 'Hoạch định nguồn lực',
-      'Software Quality Governance': 'Quản trị chất lượng phần mềm', 'Risk Management': 'Quản lý rủi ro',
-      'System Architecture': 'Kiến trúc hệ thống', 'Cloud Architecture': 'Kiến trúc cloud',
+      'Technical Mentoring': 'Kèm cặp kỹ thuật', 'Release Management': 'Quản lý phát hành',
+      'Risk Management': 'Quản lý rủi ro', 'Cloud Architecture (AWS)': 'Kiến trúc cloud (AWS)',
       'Scalability Planning': 'Hoạch định mở rộng', 'System Integration Design': 'Thiết kế tích hợp hệ thống',
-      'Performance Engineering': 'Tối ưu hiệu năng', 'AWS & GCP Services': 'Dịch vụ AWS & GCP',
-      'Infra Design': 'Thiết kế hạ tầng', 'System Design': 'Thiết kế hệ thống', 'Monitoring': 'Giám sát',
+      'Performance Tuning': 'Tối ưu hiệu năng', 'Agile (monthly release)': 'Agile (phát hành hằng tháng)',
+      'Code Review': 'Review code', 'Release Branching': 'Quản lý nhánh release',
       'Cost Optimization': 'Tối ưu chi phí', 'Release Planning': 'Kế hoạch phát hành', 'Scope Planning': 'Xác định phạm vi',
       'Cloud Migration': 'Chuyển đổi lên cloud', 'Solution Proposal': 'Đề xuất giải pháp', 'Process Automation': 'Tự động hóa quy trình',
       'Team Building': 'Xây dựng đội ngũ', 'Roadmap Planning': 'Lập lộ trình'
